@@ -3,106 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemini Motion Designer - 50s Exact Recreation</title>
+  <title>Knzaaax - Dark Apple Liquid Glass (01:04)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #0d0f14;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
+      background: #05060a;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 16px;
-      gap: 14px;
+      padding: 18px;
+      gap: 24px;
     }
-    .stage-wrap {
-      width: 100%;
-      max-width: 1080px;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
+    .phone-frame {
+      height: 88vh;
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255,255,255,0.12);
-      background: #eaeae2;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      background: #06070d;
+      flex-shrink: 0;
     }
     canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
-    .controls {
-      width: 100%;
-      max-width: 1080px;
+    .panel {
+      width: 350px;
+      max-width: 100%;
+      background: rgba(20, 23, 34, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      background: #161922;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.1);
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
-    button {
-      background: #2563eb;
+    .panel h2 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
+    }
+    .panel p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, .file-label {
+      flex: 1;
+      min-width: 120px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 14px;
+      border-radius: 12px;
       font-weight: 600;
       font-size: 13px;
       cursor: pointer;
-      transition: 0.15s ease;
+      text-align: center;
+      transition: 0.2s ease;
     }
-    button:hover { filter: brightness(1.12); }
-    button.secondary { background: #2a2f3d; }
-    button.record { background: #c8e620; color: #111; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:hover, .file-label:hover {
+      background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.1));
+    }
+    button.primary {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border-color: rgba(255,255,255,0.3);
+    }
+    button.record {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(255,255,255,0.3);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="file"] { display: none; }
     input[type="range"] {
-      flex: 1;
-      min-width: 180px;
-      accent-color: #c8e620;
+      width: 100%;
+      accent-color: #f472b6;
       cursor: pointer;
     }
-    .time-label {
+    .time-box {
+      display: flex;
+      justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 13px;
-      color: #b4bcd0;
-      min-width: 115px;
-      text-align: right;
+      color: #e2e8f0;
     }
     .status {
       font-size: 12px;
-      color: #9ca3af;
-      width: 100%;
+      color: #f472b6;
+      min-height: 32px;
     }
   </style>
 </head>
 <body>
 
-  <div class="stage-wrap">
-    <canvas id="stage" width="1920" height="1080"></canvas>
+  <div class="phone-frame">
+    <canvas id="stage" width="1080" height="1920"></canvas>
   </div>
 
-  <div class="controls">
-    <button id="playBtn">Play / Pause</button>
-    <button id="restartBtn" class="secondary">Ulang (00:00)</button>
-    <input id="scrubber" type="range" min="0" max="50" step="0.01" value="0" />
-    <span class="time-label" id="timeLabel">00.00s / 50.00s</span>
-    <button id="recordBtn" class="record">Rekam & Download 50s (.webm)</button>
-    <div class="status" id="statusText">Siap diputar. Durasi total: 50.0 detik (60 FPS, 1920×1080).</div>
+  <div class="panel">
+    <h2>Knzaaax // Dark Liquid Apple</h2>
+    <p>Animasi 9:16 (1080×1920, 60 FPS) berdurasi tepat <strong>01:04.08</strong> dengan efek suara keyboard &amp; kaca interaktif.</p>
+
+    <div class="time-box">
+      <span id="timeLabel">00:00.000</span>
+      <span>01:04.080</span>
+    </div>
+    <input id="scrubber" type="range" min="0" max="64.08" step="0.01" value="0" />
+
+    <div class="btn-row">
+      <button id="playBtn" class="primary">Putar / Jeda</button>
+      <button id="restartBtn">Ulang</button>
+    </div>
+
+    <div class="toggle-row">
+      <label for="sfxToggle">Efek Suara (Keyboard &amp; UI)</label>
+      <input id="sfxToggle" type="checkbox" checked />
+    </div>
+
+    <label class="file-label" for="audioInput" id="audioFileName">+ Pilih Lagu (.mp3 / .wav) Opsional</label>
+    <input type="file" id="audioInput" accept="audio/*" />
+
+    <button id="recordBtn" class="record">Rekam &amp; Download Video (.webm)</button>
+    <div class="status" id="statusText">Klik "Putar / Jeda" untuk memulai dengan efek suara.</div>
   </div>
 
 <script>
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
-const W = 1920, H = 1080;
-const DURATION = 50.0;
+const W = 1080, H = 1920;
+const DURATION = 64.08;
 
 const playBtn = document.getElementById('playBtn');
 const restartBtn = document.getElementById('restartBtn');
@@ -110,1014 +163,868 @@ const scrubber = document.getElementById('scrubber');
 const timeLabel = document.getElementById('timeLabel');
 const recordBtn = document.getElementById('recordBtn');
 const statusText = document.getElementById('statusText');
+const sfxToggle = document.getElementById('sfxToggle');
+const audioInput = document.getElementById('audioInput');
+const audioFileName = document.getElementById('audioFileName');
 
-let currentTime = 0;
-let isPlaying = true;
-let lastFrameTs = performance.now();
-let isRecording = false;
-let mediaRecorder = null;
+// =========================================================================
+// 1. EXACT TIMELINE SCRIPT (Synced frame-by-frame to 01:04.08)
+// =========================================================================
+const LINES = [
+  {
+    ln: 1, indent: 0, start: 0.29, end: 1.72,
+    text: 'export async function pleaseDontCall() {',
+    popups: [], badges: []
+  },
+  {
+    ln: 2, indent: 2, start: 1.90, end: 3.25,
+    text: 'one.ticket("out of your heavy gaze");',
+    popups: [],
+    badges: [{ at: 6.10, type: 'err', text: 'gaze: undefined' }]
+  },
+  {
+    ln: 3, indent: 2, start: 3.48, end: 7.04,
+    text: 'await i(want("one ticket off of your carousel"));',
+    popups: [{ from: 6.56, to: 7.00, trigger: 'carou', items: ['"carousel"', '"carouselLagi"', '"carouselSaja"'] }],
+    badges: [{ at: 7.28, type: 'ok', text: 'i() siap' }]
+  },
+  {
+    ln: 4, indent: 2, start: 8.33, end: 11.78,
+    text: 'i.want("one ticket off of your heavy gaze");',
+    popups: [{ from: 9.40, to: 9.85, trigger: 'tick', items: ['"ticket"', '"ticketLagi"', '"ticketSaja"'] }],
+    badges: []
+  },
+  {
+    ln: 5, indent: 2, start: 12.00, end: 15.58,
+    text: 'await i(want("one ticket off of your carousel"));',
+    popups: [{ from: 15.08, to: 15.52, trigger: 'carou', items: ['"carousel"', '"carouselLagi"', '"carouselSaja"'] }],
+    badges: [{ at: 15.70, type: 'ok', text: 'i() siap' }]
+  },
+  {
+    ln: 6, indent: 2, start: 17.75, end: 21.02,
+    text: 'but.you(should => know.that("i die slow"));',
+    popups: [{ from: 18.48, to: 18.88, trigger: 'shoul', items: ['should', 'shouldLagi', 'shouldSaja'] }],
+    badges: [{ at: 21.25, type: 'ok', text: 'but() siap' }]
+  },
+  {
+    ln: 7, indent: 2, start: 22.00, end: 25.44,
+    text: 'await running(through("the halls of your haunted home"));',
+    popups: [{ from: 22.14, to: 22.54, trigger: 'runn', items: ['running', 'runningLagi', 'runningSaja'] }],
+    badges: [{ at: 25.60, type: 'ok', text: 'running() siap' }]
+  },
+  {
+    ln: 8, indent: 2, start: 26.75, end: 30.36,
+    text: 'and.the(toughest => part.is("that we both know"));',
+    popups: [], badges: []
+  },
+  {
+    ln: 9, indent: 2, start: 30.72, end: 32.26,
+    text: 'what.happened("to you");',
+    popups: [{ from: 31.04, to: 31.38, trigger: 'happe', items: ['happened', 'happenedLagi', 'happenedSaja'] }],
+    badges: []
+  },
+  {
+    ln: 10, indent: 2, start: 32.70, end: 35.14,
+    text: 'why.youre(out => on.your("own"));',
+    popups: [{ from: 33.06, to: 33.42, trigger: 'your', items: ['youre', 'youreLagi', 'youreSaja'] }],
+    badges: []
+  },
+  {
+    ln: 11, indent: 2, start: 35.75, end: 37.70,
+    text: 'merry.christmas("please dont call");',
+    popups: [{ from: 36.02, to: 36.38, trigger: 'chris', items: ['christmas', 'christmasLagi', 'christmasSaja'] }],
+    badges: []
+  },
+  {
+    ln: 12, indent: 2, start: 39.75, end: 42.56,
+    text: 'merry.christmas(im => not.yours("at all"));',
+    popups: [{ from: 40.04, to: 40.42, trigger: 'chris', items: ['christmas', 'christmasLagi', 'christmasSaja'] }],
+    badges: [{ at: 42.75, type: 'err', text: 'all: undefined' }]
+  },
+  {
+    ln: 13, indent: 2, start: 44.25, end: 46.40,
+    text: 'merry.christmas("please dont call me");',
+    popups: [], badges: []
+  },
+  {
+    ln: 14, indent: 2, start: 50.54, end: 52.24,
+    text: 'await please(dont("call me"));',
+    popups: [{ from: 50.66, to: 50.98, trigger: 'pleas', items: ['please', 'pleaseLagi', 'pleaseSaja'] }],
+    badges: []
+  },
+  {
+    ln: 15, indent: 2, start: 54.54, end: 56.10,
+    text: 'const pleaseDont = new CallMe();',
+    popups: [{ from: 54.66, to: 55.34, trigger: 'pleaseD', items: ['pleaseDont', 'pleaseDontLagi', 'pleaseDontSaja'] }],
+    badges: [{ at: 56.12, type: 'err', text: 'me: undefined' }]
+  },
+  {
+    ln: 16, indent: 2, start: 58.54, end: 59.92,
+    text: 'await please(dont("call me"));',
+    popups: [{ from: 58.62, to: 58.94, trigger: 'pleas', items: ['please', 'pleaseLagi', 'pleaseSaja'] }],
+    badges: []
+  },
+  {
+    ln: 17, indent: 0, start: 60.25, end: 60.45,
+    text: '}',
+    popups: [], badges: []
+  }
+];
 
-// --- Easing & Math Helpers ---
+const TERM_START = 62.58;
+const TERM_CMD = 'node pleaseDontCall.ts';
+const TERM_TYPE_START = 63.04;
+const TERM_TYPE_END = 63.96;
+
+// =========================================================================
+// 2. WEB AUDIO API (Keyboard Clicks, Glass Chimes, Optional Song Mixer)
+// =========================================================================
+let audioCtx = null;
+let sfxGain = null;
+let musicGain = null;
+let recordDest = null;
+let uploadedAudioEl = null;
+let uploadedAudioSource = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+    sfxGain = audioCtx.createGain();
+    sfxGain.gain.value = 0.7;
+
+    musicGain = audioCtx.createGain();
+    musicGain.gain.value = 0.85;
+
+    recordDest = audioCtx.createMediaStreamDestination();
+
+    sfxGain.connect(audioCtx.destination);
+    sfxGain.connect(recordDest);
+    musicGain.connect(audioCtx.destination);
+    musicGain.connect(recordDest);
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playKeyClick(isSpace = false) {
+  if (!sfxToggle.checked || !audioCtx) return;
+  const now = audioCtx.currentTime;
+
+  // Short crisp tactile thock + click
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  const baseFreq = isSpace ? 150 : 280 + Math.random() * 90;
+  osc.frequency.setValueAtTime(baseFreq, now);
+  osc.frequency.exponentialRampToValueAtTime(65, now + 0.032);
+
+  gain.gain.setValueAtTime(isSpace ? 0.14 : 0.10, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+  osc.connect(gain);
+  gain.connect(sfxGain);
+  osc.start(now);
+  osc.stop(now + 0.04);
+
+  // Subtle high transient snap
+  const snap = audioCtx.createOscillator();
+  const snapGain = audioCtx.createGain();
+  snap.type = 'sine';
+  snap.frequency.setValueAtTime(1800 + Math.random() * 600, now);
+  snap.frequency.exponentialRampToValueAtTime(400, now + 0.015);
+  snapGain.gain.setValueAtTime(0.03, now);
+  snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+  snap.connect(snapGain);
+  snapGain.connect(sfxGain);
+  snap.start(now);
+  snap.stop(now + 0.02);
+}
+
+function playGlassChime(type = 'ok') {
+  if (!sfxToggle.checked || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const freqs = type === 'ok' ? [660, 990] : (type === 'err' ? [260, 210] : [520]);
+  freqs.forEach((f, idx) => {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f, now + idx * 0.045);
+    g.gain.setValueAtTime(0.001, now + idx * 0.045);
+    g.gain.linearRampToValueAtTime(type === 'pop' ? 0.04 : 0.06, now + idx * 0.045 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.045 + 0.24);
+    osc.connect(g);
+    g.connect(sfxGain);
+    osc.start(now + idx * 0.045);
+    osc.stop(now + idx * 0.045 + 0.26);
+  });
+}
+
+function playWhoosh() {
+  if (!sfxToggle.checked || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(110, now);
+  osc.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+  g.gain.setValueAtTime(0.001, now);
+  g.gain.linearRampToValueAtTime(0.09, now + 0.08);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+  osc.connect(g);
+  g.connect(sfxGain);
+  osc.start(now);
+  osc.stop(now + 0.30);
+}
+
+audioInput.onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  initAudio();
+  if (uploadedAudioEl) {
+    uploadedAudioEl.pause();
+  }
+  const url = URL.createObjectURL(file);
+  uploadedAudioEl = new Audio(url);
+  uploadedAudioEl.crossOrigin = 'anonymous';
+  uploadedAudioSource = audioCtx.createMediaElementSource(uploadedAudioEl);
+  uploadedAudioSource.connect(musicGain);
+  audioFileName.textContent = `♪ ${file.name.slice(0, 24)}...`;
+  statusText.textContent = 'Lagu siap! Tekan Putar atau Rekam.';
+};
+
+// =========================================================================
+// 3. MATH, EASING & SYNTAX TOKENIZER
+// =========================================================================
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
-const norm = (t, start, end) => clamp((t - start) / (end - start), 0, 1);
-
-const easeLinear = t => t;
-const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const norm = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
 const easeOutExpo = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
 const easeOutBack = t => {
   const c1 = 1.70158, c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
-const easeOutElastic = t => {
-  if (t === 0 || t === 1) return t;
-  const c4 = (2 * Math.PI) / 3;
-  return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * c4) + 1;
-};
-const easeOutBounce = t => {
-  const n1 = 7.5625, d1 = 2.75;
-  if (t < 1 / d1) return n1 * t * t;
-  if (t < 2 / d1) return n1 * (t -= 1.5 / d1) * t + 0.75;
-  if (t < 2.5 / d1) return n1 * (t -= 2.25 / d1) * t + 0.9375;
-  return n1 * (t -= 2.625 / d1) * t + 0.984375;
-};
+const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-function roundRect(x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-}
+const KEYWORDS = new Set(['export', 'async', 'function', 'await', 'const', 'new']);
+const METHODS = new Set(['ticket', 'want', 'running', 'through', 'that', 'is', 'happened', 'yours', 'christmas', 'dont']);
 
-function drawCreamBg() {
-  const grad = ctx.createRadialGradient(W/2, H/2, 180, W/2, H/2, 1250);
-  grad.addColorStop(0, '#F3F2EC');
-  grad.addColorStop(0.7, '#E6E5DC');
-  grad.addColorStop(1, '#D3D3C8');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  // Grid lines
-  ctx.strokeStyle = 'rgba(0,0,0,0.035)';
-  ctx.lineWidth = 1.5;
-  for (let x = 120; x < W; x += 120) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+function tokenizePrefix(fullStr) {
+  const tokens = [];
+  let i = 0;
+  while (i < fullStr.length) {
+    const ch = fullStr[i];
+    if (ch === '"') {
+      let j = i + 1;
+      while (j < fullStr.length && fullStr[j] !== '"') j++;
+      if (j < fullStr.length) j++;
+      tokens.push({ text: fullStr.slice(i, j), color: '#fb923c' }); // Glowing peach string
+      i = j;
+    } else if (fullStr.slice(i, i + 2) === '=>') {
+      tokens.push({ text: '=>', color: '#f472b6' });
+      i += 2;
+    } else if (/[a-zA-Z_]/.test(ch)) {
+      let j = i + 1;
+      while (j < fullStr.length && /[a-zA-Z0-9_]/.test(fullStr[j])) j++;
+      const word = fullStr.slice(i, j);
+      let color = '#f1f5f9'; // Ice white identifier
+      if (KEYWORDS.has(word)) color = '#ff5c93'; // Apple magenta keyword
+      else if (word === 'CallMe') color = '#c084fc'; // Class lavender
+      else if (word === 'pleaseDontCall' || word === 'pleaseDont') color = '#38bdf8';
+      else if (METHODS.has(word)) color = '#60a5fa'; // Bright sky method
+      tokens.push({ text: word, color });
+      i = j;
+    } else if (ch === '{' || ch === '}' || ch === '(' || ch === ')') {
+      tokens.push({ text: ch, color: '#facc15' });
+      i++;
+    } else if (ch === '=' || ch === ';' || ch === '.') {
+      tokens.push({ text: ch, color: '#94a3b8' });
+      i++;
+    } else {
+      tokens.push({ text: ch, color: '#e2e8f0' });
+      i++;
+    }
   }
-  for (let y = 120; y < H; y += 120) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
+  return tokens;
 }
 
-function drawHUD(sceneLabel, t, dark = false) {
-  const col = dark ? 'rgba(255,255,255,0.45)' : 'rgba(20,20,20,0.45)';
-  ctx.fillStyle = col;
-  ctx.font = '600 16px "JetBrains Mono", monospace';
-  ctx.textBaseline = 'middle';
+// =========================================================================
+// 4. AMBIENT PARTICLES (Hearts & Confetti Ribbons)
+// =========================================================================
+const CONFETTI = Array.from({ length: 42 }, (_, i) => ({
+  xBase: (i % 2 === 0 ? 0.88 : 0.72) + ((i * 19) % 100) / 700,
+  yOffset: ((i * 83) % 1000) / 1000,
+  speed: 0.055 + (i % 5) * 0.012,
+  sway: 14 + (i % 4) * 7,
+  phase: i * 1.1,
+  w: 6 + (i % 3) * 3,
+  h: 12 + (i % 4) * 3,
+  color: ['#f472b6', '#60a5fa', '#facc15', '#34d399', '#c084fc'][i % 5]
+}));
 
-  ctx.textAlign = 'left';
-  ctx.fillText('GEMINI // MOTION REEL', 70, 56);
-  ctx.fillText(sceneLabel, 70, H - 52);
-
-  const secs = Math.floor(t);
-  const frames = Math.floor((t - secs) * 60);
-  const tc = `00:00:${String(secs).padStart(2,'0')}:${String(frames).padStart(2,'0')}`;
-  ctx.textAlign = 'right';
-  ctx.fillText(tc, W - 70, 56);
-  ctx.fillText('EDITED BY GEMINI // 60 FPS', W - 70, H - 52);
-}
-
-function drawGeminiSparkle(cx, cy, r, fillStyle, glow = false) {
+function drawHeart(x, y, size, alpha, rot = 0) {
   ctx.save();
-  ctx.translate(cx, cy);
-  if (glow) {
-    ctx.shadowColor = typeof fillStyle === 'string' ? fillStyle : '#4f8cff';
-    ctx.shadowBlur = 40;
-  }
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#fb7185';
+  ctx.shadowColor = 'rgba(244, 114, 182, 0.7)';
+  ctx.shadowBlur = 16;
   ctx.beginPath();
-  ctx.moveTo(0, -r);
-  ctx.quadraticCurveTo(0, 0, r, 0);
-  ctx.quadraticCurveTo(0, 0, 0, r);
-  ctx.quadraticCurveTo(0, 0, -r, 0);
-  ctx.quadraticCurveTo(0, 0, 0, -r);
-  ctx.closePath();
-  ctx.fillStyle = fillStyle;
+  ctx.moveTo(0, size * 0.3);
+  ctx.bezierCurveTo(0, -size * 0.3, -size, -size * 0.3, -size, size * 0.25);
+  ctx.bezierCurveTo(-size, size * 0.7, 0, size * 0.95, 0, size * 1.2);
+  ctx.bezierCurveTo(0, size * 0.95, size, size * 0.7, size, size * 0.25);
+  ctx.bezierCurveTo(size, -size * 0.3, 0, -size * 0.3, 0, size * 0.3);
   ctx.fill();
   ctx.restore();
 }
 
-// Precompute 400 particles for Scene 12
-const PARTICLES = Array.from({ length: 400 }, (_, i) => {
-  const u = (i / 400) * Math.PI * 2 * 13;
-  const v = (i / 400) * Math.PI * 2;
-  // Sparkle target perimeter
-  const seg = Math.floor((i / 400) * 4);
-  const st = ((i / 400) * 4) - seg;
-  let sx = 0, sy = 0;
-  const R = 270;
-  if (seg === 0) {
-    sx = Math.pow(st, 2) * R;
-    sy = -Math.pow(1 - st, 2) * R;
-  } else if (seg === 1) {
-    sx = Math.pow(1 - st, 2) * R;
-    sy = Math.pow(st, 2) * R;
-  } else if (seg === 2) {
-    sx = -Math.pow(st, 2) * R;
-    sy = Math.pow(1 - st, 2) * R;
-  } else {
-    sx = -Math.pow(1 - st, 2) * R;
-    sy = -Math.pow(st, 2) * R;
+// =========================================================================
+// 5. DETERMINISTIC CAMERA & SMOOTH ANIMATION STATE
+// =========================================================================
+const CHAR_W = 20.4; // JetBrains Mono at 34px
+const LINE_H = 58;
+const CODE_X0 = 138;
+const CODE_Y0 = 215;
+
+let currentTime = 0;
+let isPlaying = false;
+let lastTs = performance.now();
+let isRecording = false;
+let mediaRecorder = null;
+
+// Track SFX triggers so they only fire on forward steps
+let prevTypedSig = '';
+let prevBadgeCount = 0;
+let prevPopupCount = 0;
+let prevTermShown = false;
+
+// Smooth spring camera state
+let cam = { x: 540, y: 350, scale: 0.42, rot: -0.06 };
+let smoothCaret = { x: CODE_X0, y: CODE_Y0 };
+
+function getTimelineState(t) {
+  let activeIdx = 0;
+  let totalChars = 0;
+  const lineChars = LINES.map(L => {
+    if (t < L.start) return 0;
+    if (t >= L.end) return L.text.length;
+    const p = norm(t, L.start, L.end);
+    // Slight natural typing curve
+    const chars = Math.floor(p * L.text.length);
+    return chars;
+  });
+
+  LINES.forEach((L, idx) => {
+    if (t >= L.start) activeIdx = idx;
+    totalChars += lineChars[idx];
+  });
+
+  const activeLine = LINES[activeIdx];
+  const activeChars = lineChars[activeIdx];
+  const caretLocalX = CODE_X0 + (activeLine.indent + activeChars) * CHAR_W;
+  const caretLocalY = CODE_Y0 + activeIdx * LINE_H;
+
+  // Determine target camera framing (Zooms out smoothly during musical holds!)
+  let targetX = caretLocalX - 30;
+  let targetY = caretLocalY;
+  let targetScale = 1.62;
+  let targetRot = -0.07;
+
+  if (t < 0.29) {
+    const p = easeOutExpo(norm(t, 0, 0.29));
+    targetX = lerp(490, CODE_X0 + 40, p);
+    targetY = lerp(175, CODE_Y0, p);
+    targetScale = lerp(0.55, 1.58, p);
+    targetRot = lerp(-0.10, -0.07, p);
+  } else if (t >= 15.8 && t < 17.5) {
+    // Pull-back 1 (Lines 1-5)
+    const pull = t < 16.6 ? easeInOutCubic(norm(t, 15.8, 16.4)) : 1 - easeInOutCubic(norm(t, 17.0, 17.5));
+    targetScale = lerp(1.58, 1.02, pull);
+    targetX = lerp(caretLocalX - 40, 480, pull);
+    targetY = lerp(caretLocalY, 330, pull);
+  } else if (t >= 46.6 && t < 50.3) {
+    // Pull-back 2 (Lines 1-13 chorus hold)
+    const pull = t < 48.0 ? easeInOutCubic(norm(t, 46.6, 47.5)) : 1 - easeInOutCubic(norm(t, 49.7, 50.3));
+    targetScale = lerp(1.55, 0.88, pull);
+    targetX = lerp(caretLocalX - 40, 520, pull);
+    targetY = lerp(caretLocalY, 550, pull);
+  } else if (t >= 56.3 && t < 58.3) {
+    // Pull-back 3 (Lines 1-15)
+    const pull = t < 57.3 ? easeInOutCubic(norm(t, 56.3, 56.9)) : 1 - easeInOutCubic(norm(t, 57.8, 58.3));
+    targetScale = lerp(1.55, 0.90, pull);
+    targetX = lerp(caretLocalX - 40, 520, pull);
+    targetY = lerp(caretLocalY, 610, pull);
+  } else if (t >= 61.35) {
+    // Final reveal: Full 17 lines + Terminal
+    const p = easeOutExpo(norm(t, 61.35, 62.35));
+    targetScale = lerp(1.55, 0.85, p);
+    targetX = lerp(caretLocalX - 40, 565, p);
+    targetY = lerp(caretLocalY, 645, p);
+    targetRot = lerp(-0.07, -0.045, p);
   }
-  const jitterR = ((i * 37) % 100) / 100 * 35;
-  const jitterA = ((i * 73) % 360) * Math.PI / 180;
+
+  // Term typing
+  let termChars = 0;
+  if (t >= TERM_TYPE_START) {
+    termChars = Math.floor(norm(t, TERM_TYPE_START, TERM_TYPE_END) * TERM_CMD.length);
+  }
+
   return {
-    u, v,
-    sx: sx + Math.cos(jitterA) * jitterR * 0.4,
-    sy: sy + Math.sin(jitterA) * jitterR * 0.4,
-    color: i % 12 === 0 ? '#ef4444' : (i % 5 === 0 ? '#60a5fa' : '#ffffff')
+    activeIdx, lineChars, totalChars,
+    caretLocalX, caretLocalY,
+    targetX, targetY, targetScale, targetRot,
+    termChars
   };
-});
-
-// Precompute stars for Scene 14
-const STARS = Array.from({ length: 85 }, (_, i) => ({
-  x: ((i * 197.3) % 1) * W,
-  y: ((i * 311.7) % 1) * H,
-  r: 1 + (i % 3) * 0.9,
-  phase: i * 0.7
-}));
-
-function render(t) {
-  ctx.clearRect(0, 0, W, H);
-
-  // =====================================================
-  // SCENE 01: INTRO ORBIT (0.0s - 3.5s)
-  // =====================================================
-  if (t < 3.5) {
-    drawCreamBg();
-    const p = norm(t, 0, 3.5);
-    const expand = p < 0.5 ? easeOutExpo(p / 0.5) : 1 - easeInOutCubic((p - 0.5) / 0.5);
-
-    const cx = W / 2, cy = H / 2;
-    const orbitR = 320 * expand;
-
-    if (expand > 0.02) {
-      // Outer lime ring
-      ctx.save();
-      ctx.strokeStyle = 'rgba(200, 230, 32, 0.75)';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, orbitR, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Tilted ellipse ring
-      ctx.strokeStyle = 'rgba(30, 30, 30, 0.2)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, orbitR * 0.65, orbitR * 0.25, -0.15, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // 8 radial black nodes
-      for (let i = 0; i < 8; i++) {
-        const ang = (i / 8) * Math.PI * 2 + p * 0.8;
-        const dist = 165 * expand;
-        const nx = cx + Math.cos(ang) * dist;
-        const ny = cy + Math.sin(ang) * dist;
-        ctx.strokeStyle = 'rgba(20, 20, 20, 0.35)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
-
-        ctx.fillStyle = '#141414';
-        ctx.beginPath(); ctx.arc(nx, ny, 14 * expand, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Center lime dot
-    const dotR = 26 + Math.sin(t * 6) * 4 + expand * 18;
-    ctx.fillStyle = '#C8E620';
-    ctx.beginPath(); ctx.arc(cx, cy, dotR, 0, Math.PI * 2); ctx.fill();
-
-    drawHUD('01 / INTRO', t, false);
-  }
-
-  // =====================================================
-  // SCENE 02: DEADLINE CHAOS (3.5s - 7.5s)
-  // =====================================================
-  else if (t < 7.5) {
-    drawCreamBg();
-    const p = norm(t, 3.5, 7.5);
-    const enter = easeOutExpo(norm(t, 3.5, 4.3));
-
-    // Title: Deadline
-    ctx.save();
-    ctx.translate(W/2, H/2 - 35);
-    ctx.scale(0.85 + 0.15 * enter, 0.85 + 0.15 * enter);
-    ctx.globalAlpha = enter;
-    ctx.fillStyle = '#111';
-    ctx.font = 'italic 400 185px "Instrument Serif", serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Deadline', 0, 0);
-    ctx.restore();
-
-    // Countdown pill
-    const pillY = H/2 + 95;
-    ctx.save();
-    ctx.fillStyle = '#111';
-    roundRect(W/2 - 225, pillY - 34, 450, 68, 34);
-    ctx.fill();
-
-    // Blinking red dot
-    ctx.fillStyle = Math.sin(t * 14) > 0 ? '#ef4444' : '#7f1d1d';
-    ctx.beginPath(); ctx.arc(W/2 - 180, pillY, 7, 0, Math.PI * 2); ctx.fill();
-
-    // Countdown value from 52:31:59 -> 03:12:08
-    const cd = easeOutExpo(norm(t, 3.8, 6.2));
-    const totalSec = Math.round(lerp(52 * 3600 + 31 * 60 + 59, 3 * 3600 + 12 * 60 + 8, cd));
-    const hh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-    const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-    const ss = String(totalSec % 60).padStart(2, '0');
-
-    ctx.fillStyle = '#fff';
-    ctx.font = '600 26px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(`SISA WAKTU  ${hh}:${mm}:${ss}`, W/2 + 12, pillY + 2);
-    ctx.restore();
-
-    // 7 Floating Task Cards
-    const cards = [
-      { title: 'Tugas Mingguan', sub: '14 JAM LAGI', x: W/2 - 40, y: 240, col: '#f59e0b', delay: 0.05 },
-      { title: 'Tubes Java OOP', sub: 'BESOK 08:00', x: 430, y: 360, col: '#ef4444', delay: 0.12 },
-      { title: 'Dashboard Next.js', sub: 'HARI INI', x: W - 430, y: 310, col: '#ef4444', delay: 0.18 },
-      { title: 'Analisis Regresi', sub: '2 HARI LAGI', x: 350, y: 650, col: '#22c55e', delay: 0.24 },
-      { title: 'Laporan Magang', sub: '3 HARI LAGI', x: W - 360, y: 640, col: '#22c55e', delay: 0.30 },
-      { title: 'Bot Telegram', sub: 'MALAM INI', x: 640, y: 835, col: '#ef4444', delay: 0.36 },
-      { title: 'ERD + DFD', sub: 'BESOK SIANG', x: W - 620, y: 830, col: '#f59e0b', delay: 0.42 },
-    ];
-
-    cards.forEach((c, idx) => {
-      const cp = easeOutBack(norm(p, c.delay, c.delay + 0.35));
-      if (cp <= 0) return;
-      const floatY = Math.sin(t * 2.5 + idx) * 7;
-      ctx.save();
-      ctx.translate(c.x, c.y + floatY + (1 - cp) * 40);
-      ctx.scale(cp, cp);
-      ctx.globalAlpha = clamp(cp);
-      ctx.shadowColor = 'rgba(0,0,0,0.08)';
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetY = 10;
-      ctx.fillStyle = '#ffffff';
-      roundRect(-145, -42, 290, 84, 18);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = c.col;
-      ctx.beginPath(); ctx.arc(-112, -10, 7, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = '#111';
-      ctx.font = '700 21px "Inter", sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(c.title, -92, -10);
-
-      ctx.fillStyle = '#777';
-      ctx.font = '600 13px "JetBrains Mono", monospace';
-      ctx.fillText(c.sub, -92, 18);
-      ctx.restore();
-    });
-
-    drawHUD('02 / DEADLINE', t, false);
-  }
-
-  // =====================================================
-  // SCENE 03: HOOK TYPOGRAPHY (7.5s - 10.5s)
-  // =====================================================
-  else if (t < 10.5) {
-    drawCreamBg();
-    const enter1 = easeOutExpo(norm(t, 7.5, 8.2));
-    const enter2 = easeOutExpo(norm(t, 7.8, 8.6));
-    const hi = easeOutExpo(norm(t, 8.4, 9.2));
-
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    // Line 1
-    ctx.globalAlpha = enter1;
-    ctx.fillStyle = '#111';
-    ctx.font = '800 84px "Inter", sans-serif';
-    ctx.fillText('Bangun karya teknis,', W/2, H/2 - 58 + (1 - enter1) * 28);
-
-    // Line 2 + Lime highlight behind "mencekik."
-    ctx.globalAlpha = enter2;
-    const y2 = H/2 + 52 + (1 - enter2) * 28;
-    const prefix = 'sebelum deadline ';
-    const target = 'mencekik.';
-
-    ctx.font = 'italic 400 88px "Instrument Serif", serif';
-    const w1 = ctx.measureText(prefix).width;
-    ctx.font = 'italic 700 88px "Instrument Serif", serif';
-    const w2 = ctx.measureText(target).width;
-    const totalW = w1 + w2;
-    const startX = W/2 - totalW/2;
-
-    // Highlighter box
-    ctx.fillStyle = '#C8E620';
-    roundRect(startX + w1 - 10, y2 - 48, (w2 + 24) * hi, 92, 10);
-    ctx.fill();
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#111';
-    ctx.font = 'italic 400 88px "Instrument Serif", serif';
-    ctx.fillText(prefix, startX, y2);
-    ctx.font = 'italic 700 88px "Instrument Serif", serif';
-    ctx.fillText(target, startX + w1, y2);
-    ctx.restore();
-
-    drawHUD('03 / STATEMENT', t, false);
-  }
-
-  // =====================================================
-  // SCENE 04: PRICING FORMULA (10.5s - 15.0s)
-  // =====================================================
-  else if (t < 15.0) {
-    drawCreamBg();
-    const enter = easeOutExpo(norm(t, 10.5, 11.4));
-    const calc = easeOutExpo(norm(t, 11.2, 13.6));
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.fillText('FORMULA TERBUKA // HARGA TRANSPARAN', W/2, 225);
-
-    // Title
-    ctx.font = '800 72px "Inter", sans-serif';
-    const t1 = 'Harga dihitung, ';
-    const t2 = 'bukan ditebak.';
-    const tw1 = ctx.measureText(t1).width;
-    ctx.font = 'italic 400 76px "Instrument Serif", serif';
-    const tw2 = ctx.measureText(t2).width;
-    const sx = W/2 - (tw1 + tw2)/2;
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#111';
-    ctx.font = '800 72px "Inter", sans-serif';
-    ctx.fillText(t1, sx, 305);
-    ctx.font = 'italic 400 76px "Instrument Serif", serif';
-    ctx.fillText(t2, sx + tw1, 305);
-
-    // 5 Formula Cards
-    const boxes = [
-      { val: `${Math.round(20 * calc)}`, sub: 'ESTIMASI JAM' },
-      { val: `Rp ${Math.round(25 * calc)}rb`, sub: 'TARIF STANDAR' },
-      { val: `${(1 + 0.5 * calc).toFixed(1).replace('.', ',')}×`, sub: 'KOMPLEKSITAS' },
-      { val: `${(1 + 0.4 * calc).toFixed(1).replace('.', ',')}×`, sub: 'URGENCY' },
-      { val: `Rp ${Math.round(50 * calc)}rb`, sub: 'INFRA & SETUP' },
-    ];
-    const bw = 240, bh = 165, gap = 64;
-    const startX = W/2 - (boxes.length * bw + (boxes.length - 1) * gap) / 2;
-    const by = 435;
-
-    boxes.forEach((b, i) => {
-      const bp = easeOutBack(norm(t, 10.7 + i * 0.14, 11.3 + i * 0.14));
-      const bx = startX + i * (bw + gap);
-      ctx.save();
-      ctx.translate(bx + bw/2, by + bh/2);
-      ctx.scale(bp, bp);
-      ctx.shadowColor = 'rgba(0,0,0,0.06)';
-      ctx.shadowBlur = 22;
-      ctx.fillStyle = '#ffffff';
-      roundRect(-bw/2, -bh/2, bw, bh, 20);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = '#111';
-      ctx.font = '800 44px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(b.val, 0, -10);
-
-      ctx.fillStyle = '#6b7280';
-      ctx.font = '600 14px "JetBrains Mono", monospace';
-      ctx.fillText(b.sub, 0, 42);
-      ctx.restore();
-
-      if (i < boxes.length - 1) {
-        ctx.fillStyle = '#888';
-        ctx.font = '700 34px "Inter", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('×', bx + bw + gap/2, by + bh/2 + 8);
-      }
-    });
-
-    // Total Pill
-    const totalNum = Math.round(1096346 * calc);
-    const formatted = 'Rp ' + totalNum.toLocaleString('id-ID');
-    const pillP = easeOutBack(norm(t, 11.8, 12.6));
-    ctx.save();
-    ctx.translate(W/2, 745);
-    ctx.scale(pillP, pillP);
-    ctx.fillStyle = '#111';
-    roundRect(-340, -56, 680, 112, 56);
-    ctx.fill();
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.fillText('TOTAL ESTIMASI', -270, 5);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#C8E620';
-    ctx.font = '800 48px "Inter", sans-serif';
-    ctx.fillText(formatted, 275, 10);
-    ctx.restore();
-
-    drawHUD('04 / FORMULA', t, false);
-  }
-
-  // =====================================================
-  // SCENE 05: BENTO ECOSYSTEM (15.0s - 19.5s)
-  // =====================================================
-  else if (t < 19.5) {
-    drawCreamBg();
-    const enter = easeOutExpo(norm(t, 15.0, 15.8));
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#111';
-    const s1 = 'Semua kebutuhan teknis, ';
-    const s2 = 'satu Gemini.';
-    ctx.font = '800 66px "Inter", sans-serif';
-    const w1 = ctx.measureText(s1).width;
-    ctx.font = 'italic 400 70px "Instrument Serif", serif';
-    const w2 = ctx.measureText(s2).width;
-    const sx = W/2 - (w1 + w2)/2;
-    ctx.textAlign = 'left';
-    ctx.font = '800 66px "Inter", sans-serif';
-    ctx.fillText(s1, sx, 190);
-    ctx.font = 'italic 400 70px "Instrument Serif", serif';
-    ctx.fillText(s2, sx + w1, 190);
-
-    // Left Dark Card: Development Project
-    const leftP = easeOutExpo(norm(t, 15.2, 16.0));
-    ctx.save();
-    ctx.translate(220, 270 + (1 - leftP) * 40);
-    ctx.globalAlpha = leftP;
-    ctx.fillStyle = '#111318';
-    roundRect(0, 0, 690, 560, 28);
-    ctx.fill();
-
-    ctx.fillStyle = '#C8E620';
-    roundRect(42, 42, 44, 44, 12);
-    ctx.fill();
-    ctx.fillStyle = '#111';
-    ctx.font = '800 20px "JetBrains Mono", monospace';
-    ctx.fillText('</>', 47, 71);
-
-    ctx.fillStyle = '#fff';
-    ctx.font = '700 38px "Inter", sans-serif';
-    ctx.fillText('Development Project', 42, 155);
-
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '400 22px "Inter", sans-serif';
-    ctx.fillText('Web, mobile, API & sistem terintegrasi.', 42, 200);
-
-    // Code block
-    ctx.fillStyle = '#1b1f29';
-    roundRect(42, 250, 606, 255, 16);
-    ctx.fill();
-
-    const codeLines = [
-      'export async function build(spec) {',
-      '  const arch = await gemini.architect(spec);',
-      '  const ui   = await gemini.craftUI(arch);',
-      '  return deploy({ arch, ui, tests: "100%" });',
-      '}'
-    ];
-    const charsVisible = Math.floor(norm(t, 15.8, 18.2) * 180);
-    let count = 0;
-    ctx.font = '500 18px "JetBrains Mono", monospace';
-    codeLines.forEach((line, idx) => {
-      const slice = line.slice(0, Math.max(0, charsVisible - count));
-      count += line.length;
-      ctx.fillStyle = idx === 0 || idx === 4 ? '#C8E620' : '#d1d5db';
-      ctx.fillText(slice, 68, 305 + idx * 38);
-    });
-    ctx.restore();
-
-    // Right Bento Grid
-    const bento = [
-      { x: 945, y: 270, w: 365, h: 265, title: 'Tugas Besar', sub: 'Java, Python, C++', tag: 'OOP & ALGORITMA', delay: 0.1 },
-      { x: 1335, y: 270, w: 365, h: 265, title: 'Laporan Magang', sub: 'Struktur rapi & siap cetak', tag: 'DOKUMENTASI', delay: 0.2 },
-      { x: 945, y: 565, w: 235, h: 265, title: 'Analisis Data', sub: 'Regresi & ML', tag: 'STATS', delay: 0.3 },
-      { x: 1205, y: 565, w: 245, h: 265, title: 'Tugas Mingguan', sub: '< 24 jam', tag: 'EXPRESS', delay: 0.4 },
-      { x: 1475, y: 565, w: 225, h: 265, title: 'Automation', sub: 'Bot & Scraper', tag: 'API', delay: 0.5 },
-    ];
-
-    bento.forEach(b => {
-      const bp = easeOutBack(norm(t, 15.2 + b.delay, 16.0 + b.delay));
-      ctx.save();
-      ctx.translate(b.x, b.y + (1 - bp) * 35);
-      ctx.globalAlpha = clamp(bp);
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = 'rgba(0,0,0,0.06)';
-      ctx.shadowBlur = 20;
-      roundRect(0, 0, b.w, b.h, 24);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = '#e5e7eb';
-      roundRect(26, 28, 125, 28, 14);
-      ctx.fill();
-      ctx.fillStyle = '#374151';
-      ctx.font = '700 12px "JetBrains Mono", monospace';
-      ctx.fillText(b.tag, 40, 46);
-
-      ctx.fillStyle = '#111';
-      ctx.font = '700 28px "Inter", sans-serif';
-      ctx.fillText(b.title, 26, 125);
-
-      ctx.fillStyle = '#6b7280';
-      ctx.font = '500 19px "Inter", sans-serif';
-      ctx.fillText(b.sub, 26, 168);
-
-      // Mini visual indicator bar
-      ctx.fillStyle = '#C8E620';
-      roundRect(26, b.h - 46, (b.w - 52) * 0.78, 10, 5);
-      ctx.fill();
-      ctx.restore();
-    });
-
-    drawHUD('05 / LAYANAN', t, false);
-  }
-
-  // =====================================================
-  // SCENE 06: STATS 353+ & RATING 4,9/5 (19.5s - 23.0s)
-  // =====================================================
-  else if (t < 23.0) {
-    if (t < 21.2) {
-      drawCreamBg();
-      const countP = easeOutExpo(norm(t, 19.5, 20.6));
-      const num = Math.round(353 * countP);
-      ctx.fillStyle = '#111';
-      ctx.font = '900 240px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${num}+`, W/2, H/2 - 20);
-
-      ctx.fillStyle = '#555';
-      ctx.font = '600 24px "JetBrains Mono", monospace';
-      ctx.fillText('PROYEK TEKNIS SELESAI', W/2, H/2 + 135);
-      drawHUD('06 / BUKTI', t, false);
-    } else {
-      // Bright Lime Rating Card
-      const wipe = easeOutExpo(norm(t, 21.2, 21.6));
-      drawCreamBg();
-      ctx.fillStyle = '#C8E620';
-      const cw = 1280 * wipe, ch = 640 * wipe;
-      roundRect(W/2 - cw/2, H/2 - ch/2, cw, ch, 40);
-      ctx.fill();
-
-      const rp = easeOutExpo(norm(t, 21.3, 22.4));
-      const rating = (4.9 * rp).toFixed(1).replace('.', ',');
-      ctx.fillStyle = '#111';
-      ctx.font = '900 210px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${rating}/5`, W/2, H/2 - 35);
-
-      ctx.font = '700 24px "JetBrains Mono", monospace';
-      ctx.fillText('RATING KEPUASAN KLIEN  ★★★★★', W/2, H/2 + 125);
-      drawHUD('06 / RATING', t, false);
-    }
-  }
-
-  // =====================================================
-  // SCENE 07: GEMINI STUDIO CTA (23.0s - 26.5s)
-  // =====================================================
-  else if (t < 26.5) {
-    drawCreamBg();
-    const enter = easeOutExpo(norm(t, 23.0, 24.0));
-    const badgeScale = easeOutBack(norm(t, 23.1, 23.8));
-
-    // Badge
-    ctx.save();
-    ctx.translate(W/2, 315);
-    ctx.scale(badgeScale, badgeScale);
-    ctx.fillStyle = '#111';
-    ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.fill();
-    drawGeminiSparkle(0, 0, 44, '#C8E620', false);
-    ctx.restore();
-
-    ctx.save();
-    ctx.globalAlpha = enter;
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#111';
-    ctx.font = '800 96px "Inter", sans-serif';
-    ctx.fillText('Gemini Studio', W/2, 485);
-
-    ctx.fillStyle = '#4b5563';
-    ctx.font = '500 32px "Inter", sans-serif';
-    ctx.fillText('Bangun karya teknis, sebelum deadline mencekik.', W/2, 560);
-
-    // Pill button
-    const btnP = easeOutBack(norm(t, 23.8, 24.5));
-    ctx.translate(W/2, 690);
-    ctx.scale(btnP, btnP);
-    ctx.fillStyle = '#111';
-    roundRect(-210, -42, 420, 84, 42);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = '700 28px "Inter", sans-serif';
-    ctx.fillText('Mulai dengan Gemini →', 0, 9);
-    ctx.restore();
-
-    drawHUD('07 / GEMINI STUDIO', t, false);
-  }
-
-  // =====================================================
-  // SCENE 08: SPARKLE BURST -> GEMINI GRADIENT (26.5s - 30.5s)
-  // =====================================================
-  else if (t < 30.5) {
-    if (t < 28.1) {
-      ctx.fillStyle = '#07090e';
-      ctx.fillRect(0, 0, W, H);
-      const sp = norm(t, 26.5, 28.1);
-      const r = sp < 0.7 ? 150 * easeOutBack(sp / 0.7) : lerp(150, 1400, Math.pow((sp - 0.7)/0.3, 2));
-      ctx.save();
-      ctx.translate(W/2, H/2);
-      ctx.rotate(sp * Math.PI * 1.2);
-      const g = ctx.createLinearGradient(-r, -r, r, r);
-      g.addColorStop(0, '#38bdf8');
-      g.addColorStop(1, '#6366f1');
-      drawGeminiSparkle(0, 0, r, g, true);
-      ctx.restore();
-
-      if (sp > 0.78) {
-        ctx.fillStyle = `rgba(255,255,255,${(sp - 0.78) / 0.22})`;
-        ctx.fillRect(0, 0, W, H);
-      }
-      drawHUD('08 / IGNITION', t, true);
-    } else {
-      const gp = easeOutExpo(norm(t, 28.1, 29.0));
-      const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#2563eb');
-      bg.addColorStop(0.55, '#4f46e5');
-      bg.addColorStop(1, '#7c3aed');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      const letters = ['G', 'E', 'M', 'I', 'N', 'I'];
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 220px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      letters.forEach((ch, idx) => {
-        const lp = easeOutBack(norm(t, 28.1 + idx * 0.08, 28.7 + idx * 0.08));
-        const wave = Math.sin(t * 4 + idx * 0.7) * 14;
-        ctx.save();
-        ctx.translate(W/2 - 425 + idx * 170, H/2 + wave + (1 - lp) * 90);
-        ctx.scale(lp, lp);
-        ctx.fillText(ch, 0, 0);
-        ctx.restore();
-      });
-
-      drawHUD('08 / GEMINI', t, true);
-    }
-  }
-
-  // =====================================================
-  // SCENE 09: SIX WAYS EASING RACE (30.5s - 35.0s)
-  // =====================================================
-  else if (t < 35.0) {
-    drawCreamBg();
-    ctx.fillStyle = '#111';
-    ctx.font = 'italic 400 66px "Instrument Serif", serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('Six ways to get from A to B.', 140, 175);
-
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText('EASING CURVE // DURATION 2.5S', W - 140, 175);
-
-    const curves = [
-      { name: 'linear', fn: easeLinear },
-      { name: 'ease-in-out', fn: easeInOutCubic },
-      { name: 'expo-out', fn: easeOutExpo },
-      { name: 'back-out', fn: easeOutBack },
-      { name: 'elastic', fn: easeOutElastic },
-      { name: 'bounce', fn: easeOutBounce },
-    ];
-
-    const raceT = norm(t, 31.2, 34.0);
-    const trackStart = 580, trackEnd = W - 170;
-
-    curves.forEach((c, idx) => {
-      const y = 300 + idx * 112;
-
-      // Label
-      ctx.fillStyle = '#222';
-      ctx.font = '600 26px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(c.name, 140, y);
-
-      // Mini curve box
-      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let s = 0; s <= 20; s++) {
-        const st = s / 20;
-        const cx = 420 + st * 70;
-        const cy = y + 20 - c.fn(st) * 40;
-        if (s === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
-      }
-      ctx.stroke();
-
-      // Track line
-      ctx.strokeStyle = 'rgba(0,0,0,0.12)';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(trackStart, y); ctx.lineTo(trackEnd, y); ctx.stroke();
-
-      // Racing blue dot
-      const prog = c.fn(raceT);
-      const dx = lerp(trackStart, trackEnd, prog);
-      ctx.fillStyle = '#2563eb';
-      ctx.beginPath(); ctx.arc(dx, y, 22, 0, Math.PI * 2); ctx.fill();
-    });
-
-    drawHUD('09 / EASING', t, false);
-  }
-
-  // =====================================================
-  // SCENE 10: ROYAL BLUE STAR CONSTELLATION (35.0s - 38.5s)
-  // =====================================================
-  else if (t < 38.5) {
-    ctx.fillStyle = '#1E3BFF';
+}
+
+// =========================================================================
+// 6. MAIN RENDERER (Dark Apple Liquid Glass Aesthetic)
+// =========================================================================
+function drawDarkLiquidBg(t) {
+  ctx.fillStyle = '#04050a';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle moving Apple-style ambient liquid blobs behind glass
+  const orbs = [
+    { x: W * 0.25 + Math.sin(t * 0.35) * 140, y: H * 0.28 + Math.cos(t * 0.28) * 120, r: 520, c1: 'rgba(236, 72, 153, 0.22)', c2: 'rgba(236, 72, 153, 0)' },
+    { x: W * 0.78 + Math.cos(t * 0.30) * 130, y: H * 0.55 + Math.sin(t * 0.42) * 140, r: 580, c1: 'rgba(56, 189, 248, 0.18)', c2: 'rgba(56, 189, 248, 0)' },
+    { x: W * 0.45 + Math.sin(t * 0.22) * 160, y: H * 0.82 + Math.cos(t * 0.33) * 100, r: 540, c1: 'rgba(139, 92, 246, 0.20)', c2: 'rgba(139, 92, 246, 0)' }
+  ];
+
+  orbs.forEach(o => {
+    const g = ctx.createRadialGradient(o.x, o.y, 20, o.x, o.y, o.r);
+    g.addColorStop(0, o.c1);
+    g.addColorStop(1, o.c2);
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
-    const p = norm(t, 35.0, 38.5);
-    const morph = easeInOutCubic(norm(t, 36.0, 37.3));
+  });
+}
 
-    const cx = W/2, cy = H/2;
+function drawLiquidGlassPanel(x, y, w, h, radius, tint = 'rgba(16, 19, 29, 0.72)') {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+  ctx.shadowBlur = 50;
+  ctx.shadowOffsetY = 22;
 
-    // 12 Orbiting Dots
-    const pts = [];
-    for (let i = 0; i < 12; i++) {
-      const ang = (i / 12) * Math.PI * 2 + p * 1.4;
-      const rx = cx + Math.cos(ang) * 320;
-      const ry = cy + Math.sin(ang) * 320;
-      pts.push({ x: rx, y: ry });
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(rx, ry, 10, 0, Math.PI * 2); ctx.fill();
-    }
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fillStyle = tint;
+  ctx.fill();
+  ctx.shadowBlur = 0;
 
-    // Pink constellation web
-    if (morph > 0.05) {
-      ctx.strokeStyle = `rgba(244, 114, 182, ${morph * 0.65})`;
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 12; i++) {
-        const a = pts[i], b = pts[(i + 5) % 12];
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-    }
+  // Inner specular refraction sheen (top-left to bottom-right)
+  const sheen = ctx.createLinearGradient(x, y, x + w * 0.5, y + h);
+  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.12)');
+  sheen.addColorStop(0.35, 'rgba(255, 255, 255, 0.02)');
+  sheen.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+  ctx.fillStyle = sheen;
+  ctx.fill();
 
-    // Center Circle morphing to 5-point Star
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(morph * 0.35);
-    ctx.fillStyle = '#ffffff';
+  // Crisp Liquid Glass border highlight
+  const borderGrad = ctx.createLinearGradient(x, y, x, y + h);
+  borderGrad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+  borderGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.10)');
+  borderGrad.addColorStop(1, 'rgba(255, 255, 255, 0.22)');
+  ctx.strokeStyle = borderGrad;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function render(t, dt) {
+  const st = getTimelineState(t);
+
+  // Smooth spring interpolation for camera & caret
+  const camAlpha = dt > 0 ? 1 - Math.exp(-8.5 * dt) : 1;
+  const caretAlpha = dt > 0 ? 1 - Math.exp(-20 * dt) : 1;
+  cam.x = lerp(cam.x, st.targetX, camAlpha);
+  cam.y = lerp(cam.y, st.targetY, camAlpha);
+  cam.scale = lerp(cam.scale, st.targetScale, camAlpha);
+  cam.rot = lerp(cam.rot, st.targetRot, camAlpha);
+
+  smoothCaret.x = lerp(smoothCaret.x, st.caretLocalX, caretAlpha);
+  smoothCaret.y = lerp(smoothCaret.y, st.caretLocalY, caretAlpha);
+
+  drawDarkLiquidBg(t);
+
+  // ===================================================
+  // EDITOR GLASS CANVAS (3D Tilted Camera Space)
+  // ===================================================
+  ctx.save();
+  ctx.translate(W * 0.5, H * 0.52);
+  ctx.scale(cam.scale, cam.scale);
+  ctx.rotate(cam.rot);
+  ctx.translate(-cam.x, -cam.y);
+
+  // Main Editor Liquid Glass Card
+  const cardX = 20, cardY = 20, cardW = 1210, cardH = 1190;
+  drawLiquidGlassPanel(cardX, cardY, cardW, cardH, 32, 'rgba(15, 18, 28, 0.68)');
+
+  // Header Tabs
+  ctx.save();
+  // Active tab pill (Liquid Glass pill)
+  drawLiquidGlassPanel(54, 46, 330, 54, 14, 'rgba(255, 255, 255, 0.09)');
+
+  // TS badge
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath(); ctx.roundRect(74, 62, 24, 22, 5); ctx.fill();
+  ctx.fillStyle = '#05060a';
+  ctx.font = '800 12px "Inter", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('TS', 86, 74);
+
+  // Filename
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'italic 600 22px "JetBrains Mono", monospace';
+  ctx.fillText('pleaseDontCall.ts', 110, 73);
+
+  // Yellow modified dot
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath(); ctx.arc(356, 73, 6, 0, Math.PI * 2); ctx.fill();
+
+  // Inactive tab README.md
+  ctx.fillStyle = 'rgba(203, 213, 225, 0.45)';
+  ctx.font = '500 22px "JetBrains Mono", monospace';
+  ctx.fillText('README.md', 425, 73);
+
+  // Breadcrumb
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+  ctx.font = '500 17px "JetBrains Mono", monospace';
+  ctx.fillText('src  ›  pleaseDontCall.ts  ›  𝑓 pleaseDontCall', 66, 134);
+
+  // Left indent / git status bar (subtle green/cyan glow after line 17)
+  if (t >= 60.2) {
+    const gitA = easeOutExpo(norm(t, 60.2, 60.8));
+    ctx.strokeStyle = `rgba(52, 211, 153, ${0.45 * gitA})`;
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    const spikes = 5, outerR = 175, innerR = lerp(175, 72, morph);
-    for (let i = 0; i < spikes * 2; i++) {
-      const r = i % 2 === 0 ? outerR : innerR;
-      const a = (i * Math.PI) / spikes - Math.PI / 2;
-      if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+    ctx.moveTo(106, CODE_Y0 - 20);
+    ctx.lineTo(106, CODE_Y0 + 16 * LINE_H + 15);
+    ctx.stroke();
+  }
+  ctx.restore();
 
-    drawHUD('10 / CONSTELLATION', t, true);
+  // Active Line Liquid Pink Glass Highlight Bar
+  if (t >= 0.25 && t < TERM_START) {
+    ctx.save();
+    const barY = smoothCaret.y - 29;
+    const barGrad = ctx.createLinearGradient(cardX + 8, barY, cardX + cardW - 8, barY);
+    barGrad.addColorStop(0, 'rgba(236, 72, 153, 0.22)');
+    barGrad.addColorStop(0.5, 'rgba(236, 72, 153, 0.14)');
+    barGrad.addColorStop(1, 'rgba(236, 72, 153, 0.04)');
+    ctx.fillStyle = barGrad;
+    ctx.beginPath();
+    ctx.roundRect(cardX + 10, barY, cardW - 20, LINE_H, 12);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(244, 114, 182, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
   }
 
-  // =====================================================
-  // SCENE 11: METABALL / GEOMETRIC WAVE (38.5s - 41.5s)
-  // =====================================================
-  else if (t < 41.5) {
-    ctx.fillStyle = '#050507';
-    ctx.fillRect(0, 0, W, H);
-    const p = norm(t, 38.5, 41.5);
-    const waveX = lerp(W + 300, -300, easeInOutCubic(p));
+  // Render All 17 Code Lines
+  ctx.textBaseline = 'middle';
+  LINES.forEach((L, idx) => {
+    const chars = st.lineChars[idx];
+    if (chars === 0 && idx > st.activeIdx) return;
+    if (t < L.start && idx > 0) return;
 
-    const cols = 11, rows = 6;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = 160 + c * 160 + (r % 2) * 60;
-        const y = 140 + r * 160;
-        const dist = Math.abs(x - waveX);
-        const blueFactor = clamp(1 - dist / 450);
+    const ly = CODE_Y0 + idx * LINE_H;
 
+    // Line number
+    ctx.fillStyle = idx === st.activeIdx ? '#f472b6' : 'rgba(148, 163, 184, 0.45)';
+    ctx.font = '500 20px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(String(L.ln), 88, ly);
+
+    // Code tokens
+    const visibleText = L.text.slice(0, chars);
+    const tokens = tokenizePrefix(visibleText);
+    let tx = CODE_X0 + L.indent * CHAR_W;
+    ctx.textAlign = 'left';
+    ctx.font = '600 34px "JetBrains Mono", monospace';
+
+    // Trailing highlight block behind last 1-2 typed characters (matches reference!)
+    if (idx === st.activeIdx && chars > 0 && t < L.end + 0.1) {
+      const boxW = CHAR_W * 1.15;
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.28)';
+      ctx.beginPath();
+      ctx.roundRect(tx + (chars - 1) * CHAR_W - 2, ly - 22, boxW, 44, 6);
+      ctx.fill();
+    }
+
+    tokens.forEach(tok => {
+      ctx.fillStyle = tok.color;
+      ctx.fillText(tok.text, tx, ly);
+      tx += tok.text.length * CHAR_W;
+    });
+
+    // Status Badges (Checkmarks & Error Pills)
+    L.badges.forEach(b => {
+      if (t >= b.at) {
+        const bp = easeOutBack(norm(t, b.at, b.at + 0.28));
+        const bx = CODE_X0 + (L.indent + L.text.length) * CHAR_W + 24;
         ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(Math.sin(t * 2 + c * 0.4 + r * 0.4) * 0.35 + blueFactor * 0.5);
-        ctx.strokeStyle = blueFactor > 0.15
-          ? `rgb(${Math.round(lerp(255, 59, blueFactor))}, ${Math.round(lerp(255, 130, blueFactor))}, 255)`
-          : '#ffffff';
-        ctx.lineWidth = 10;
-
-        ctx.beginPath();
-        const sz = 46 + blueFactor * 10;
-        ctx.moveTo(0, -sz);
-        ctx.quadraticCurveTo(sz*0.4, -sz*0.4, sz, 0);
-        ctx.quadraticCurveTo(sz*0.4, sz*0.4, 0, sz);
-        ctx.quadraticCurveTo(-sz*0.4, sz*0.4, -sz, 0);
-        ctx.quadraticCurveTo(-sz*0.4, -sz*0.4, 0, -sz);
-        ctx.closePath();
-        ctx.stroke();
+        ctx.translate(bx, ly);
+        ctx.scale(bp, bp);
+        const isOk = b.type === 'ok';
+        const pillW = ctx.measureText(b.text).width * 0.52 + 48;
+        drawLiquidGlassPanel(0, -18, pillW, 36, 10, isOk ? 'rgba(16, 185, 129, 0.20)' : 'rgba(239, 68, 68, 0.20)');
+        ctx.fillStyle = isOk ? '#34d399' : '#f87171';
+        ctx.font = '600 17px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${isOk ? '✓' : '✗'} ${b.text}`, 14, 1);
         ctx.restore();
       }
-    }
-    drawHUD('11 / PATTERN', t, true);
-  }
-
-  // =====================================================
-  // SCENE 12: 3D PARTICLE TORUS -> GEMINI CONVERGENCE (41.5s - 45.0s)
-  // =====================================================
-  else if (t < 45.0) {
-    ctx.fillStyle = '#050608';
-    ctx.fillRect(0, 0, W, H);
-    const morph = easeInOutCubic(norm(t, 42.6, 44.2));
-    const rotY = t * 1.4, rotX = 0.65;
-
-    PARTICLES.forEach(pt => {
-      const R1 = 210, R2 = 85;
-      const x3 = (R1 + R2 * Math.cos(pt.u)) * Math.cos(pt.v);
-      const y3 = (R1 + R2 * Math.cos(pt.u)) * Math.sin(pt.v);
-      const z3 = R2 * Math.sin(pt.u);
-
-      // Rotate Y
-      const rx = x3 * Math.cos(rotY) - z3 * Math.sin(rotY);
-      const rz = x3 * Math.sin(rotY) + z3 * Math.cos(rotY);
-      // Rotate X
-      const ry = y3 * Math.cos(rotX) - rz * Math.sin(rotX);
-
-      const px = lerp(W/2 + rx, W/2 + pt.sx, morph);
-      const py = lerp(H/2 + ry, H/2 + pt.sy, morph);
-
-      ctx.fillStyle = pt.color;
-      ctx.beginPath();
-      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-      ctx.fill();
     });
+  });
 
-    if (morph > 0.4) {
-      ctx.globalAlpha = (morph - 0.4) / 0.6;
-      ctx.fillStyle = 'rgba(255,255,255,0.65)';
-      ctx.font = '600 18px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('400 PARTICLES // GEMINI CONVERGENCE', W/2, H - 140);
-      ctx.globalAlpha = 1;
-    }
-
-    drawHUD('12 / PARTICLES', t, true);
-  }
-
-  // =====================================================
-  // SCENE 13: EASE -> LINEAR. (45.0s - 47.5s)
-  // =====================================================
-  else if (t < 47.5) {
-    if (t < 46.25) {
-      drawCreamBg();
-      const ep = easeOutExpo(norm(t, 45.0, 45.7));
-      ctx.save();
-      ctx.translate(W/2, H/2);
-      ctx.scale(0.85 + ep * 0.2, 0.85 + ep * 0.2);
-      ctx.fillStyle = '#1E3BFF';
-      ctx.font = '900 340px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('EASE', 0, 15);
-      ctx.restore();
-      drawHUD('13 / KINETIC', t, false);
-    } else {
-      ctx.fillStyle = '#07080b';
-      ctx.fillRect(0, 0, W, H);
-      const lp = easeOutExpo(norm(t, 46.25, 46.85));
-
-      // Diagonal tracking line
-      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(260, H - 180); ctx.lineTo(W - 260, 180); ctx.stroke();
-
-      ctx.save();
-      ctx.translate(W/2, H/2);
-      ctx.scale(0.9 + lp * 0.1, 0.9 + lp * 0.1);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 245px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('LINEAR', -35, 10);
-
-      // Electric blue period dot
-      ctx.fillStyle = '#2563eb';
-      ctx.beginPath(); ctx.arc(435, 80, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-      drawHUD('13 / LINEAR', t, true);
-    }
-  }
-
-  // =====================================================
-  // SCENE 14: OUTRO END CARD (47.5s - 50.0s)
-  // =====================================================
-  else {
-    const enter = easeOutExpo(norm(t, 47.5, 48.6));
-    const bg = ctx.createRadialGradient(W/2, H/2, 100, W/2, H/2, 1200);
-    bg.addColorStop(0, '#111c44');
-    bg.addColorStop(1, '#04060d');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // Twinkling stars
-    STARS.forEach(s => {
-      const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3 + s.phase));
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-    });
-
-    // Subtle orbit ring
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(W/2, H/2, 340, 0, Math.PI * 2); ctx.stroke();
-
-    // Gemini Sparkle + Wordmark
+  // Blinking Pink Glowing Caret
+  if (t >= 0.28 && t < TERM_START) {
+    const blink = Math.sin(t * 9) > -0.6 ? 1 : 0.25;
     ctx.save();
-    ctx.globalAlpha = enter;
-    ctx.translate(W/2, H/2 - 20);
-    const sg = ctx.createLinearGradient(-440, -100, -260, 100);
-    sg.addColorStop(0, '#38bdf8');
-    sg.addColorStop(0.5, '#6366f1');
-    sg.addColorStop(1, '#facc15');
-    drawGeminiSparkle(-350, -10, 95, sg, true);
+    ctx.globalAlpha = blink;
+    ctx.fillStyle = '#fb7185';
+    ctx.shadowColor = '#ec4899';
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.roundRect(smoothCaret.x + 2, smoothCaret.y - 22, 4.5, 44, 2);
+    ctx.fill();
+    ctx.restore();
+  }
 
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 175px "Inter", sans-serif';
+  // Autocomplete Liquid Glass Dropdown
+  LINES.forEach((L, idx) => {
+    L.popups.forEach(pop => {
+      if (t >= pop.from && t <= pop.to + 0.18) {
+        const pIn = easeOutBack(norm(t, pop.from, pop.from + 0.14));
+        const pOut = t > pop.to ? 1 - norm(t, pop.to, pop.to + 0.18) : 1;
+        const sc = pIn * pOut;
+        const px = CODE_X0 + (L.indent + L.text.indexOf(pop.trigger)) * CHAR_W;
+        const py = CODE_Y0 + idx * LINE_H + 34;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.scale(sc, sc);
+        drawLiquidGlassPanel(0, 0, 290, 126, 16, 'rgba(22, 26, 40, 0.85)');
+
+        pop.items.forEach((item, ii) => {
+          const iy = 28 + ii * 35;
+          if (ii === 0) {
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.22)';
+            ctx.beginPath(); ctx.roundRect(8, iy - 15, 274, 30, 8); ctx.fill();
+          }
+          ctx.fillStyle = ii === 0 ? '#f472b6' : (ii === 1 ? '#a78bfa' : '#60a5fa');
+          ctx.beginPath(); ctx.roundRect(18, iy - 5, 10, 10, 3); ctx.fill();
+
+          ctx.fillStyle = ii === 0 ? '#ffffff' : '#cbd5e1';
+          ctx.font = '500 19px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(item, 38, iy + 1);
+        });
+        ctx.restore();
+      }
+    });
+  });
+
+  ctx.restore();
+
+  // ===================================================
+  // FOREGROUND AMBIENT EFFECTS (Hearts, Confetti, Knzaaax)
+  // ===================================================
+  // Floating Pink Hearts on lower-left
+  const hPulse = Math.sin(t * 2.8) * 8;
+  drawHeart(220 + Math.sin(t * 1.5) * 10, H * 0.72 + hPulse, 22, 0.78, -0.15);
+  drawHeart(256 + Math.cos(t * 1.7) * 8, H * 0.735 + hPulse * 0.7, 16, 0.65, 0.18);
+  drawHeart(195 + Math.sin(t * 1.3) * 12, H * 0.75 + hPulse * 1.1, 13, 0.55, -0.25);
+
+  // Drifting Confetti Ribbons
+  CONFETTI.forEach(c => {
+    const py = ((c.yOffset + t * c.speed) % 1.15 - 0.08) * H;
+    const px = c.xBase * W + Math.sin(t * 2.2 + c.phase) * c.sway;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(t * 2.5 + c.phase);
+    ctx.globalAlpha = 0.72;
+    ctx.fillStyle = c.color;
+    ctx.beginPath();
+    ctx.roundRect(-c.w/2, -c.h/2, c.w, c.h, 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Bottom Terminal Liquid Glass Drawer (01:02.58 - 01:04.08)
+  if (t >= TERM_START) {
+    const tp = easeOutExpo(norm(t, TERM_START, TERM_START + 0.45));
+    const tw = 930, th = 310;
+    const tx = (W - tw) / 2;
+    const ty = lerp(H + 40, H - 415, tp);
+
+    drawLiquidGlassPanel(tx, ty, tw, th, 26, 'rgba(14, 17, 27, 0.82)');
+
+    // Terminal Tabs
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('GEMINI', -200, -22);
+    ctx.font = '600 20px "Inter", sans-serif';
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+    ctx.fillText('PROBLEMS', tx + 38, ty + 44);
+    ctx.fillText('OUTPUT', tx + 185, ty + 44);
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = 'italic 400 72px "Instrument Serif", serif';
-    ctx.fillText('motion designer', -190, 95);
-    ctx.restore();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('TERMINAL', tx + 305, ty + 44);
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath(); ctx.roundRect(tx + 305, ty + 62, 102, 3, 2); ctx.fill();
 
-    // Footer bar
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 16px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('HANDCRAFTED CODE  //  60 FPS  //  EVERY FRAME WRITTEN IN CODE  //  GEMINI MOTION', W/2, H - 115);
+    // Divider
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(tx + 24, ty + 78); ctx.lineTo(tx + tw - 24, ty + 78); ctx.stroke();
 
-    drawHUD('14 / OUTRO', t, true);
+    // Prompt & Command
+    if (t >= TERM_TYPE_START - 0.06) {
+      ctx.font = '600 32px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#f472b6';
+      ctx.fillText('$', tx + 42, ty + 148);
+
+      const typedTerm = TERM_CMD.slice(0, st.termChars);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(typedTerm, tx + 78, ty + 148);
+
+      // Blinking cursor
+      const curX = st.termChars < TERM_CMD.length ? tx + 78 + ctx.measureText(typedTerm).width + 6 : tx + 42;
+      const curY = st.termChars < TERM_CMD.length ? ty + 130 : ty + 195;
+      if (Math.sin(t * 10) > -0.4) {
+        ctx.fillStyle = '#fb7185';
+        ctx.fillRect(curX, curY, 4, 36);
+      }
+    }
+  }
+
+  // Watermark: Knzaaax (Replaces "Profesor Animasi")
+  ctx.save();
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+  ctx.font = '500 22px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('K n z a a a x', W / 2, H - 72);
+  ctx.restore();
+
+  // Trigger Sound Effects cleanly during forward playback
+  if (isPlaying && dt > 0) {
+    const sig = `${st.totalChars}-${st.termChars}`;
+    if (sig !== prevTypedSig) {
+      const ch = st.termChars > 0
+        ? TERM_CMD[st.termChars - 1]
+        : LINES[st.activeIdx].text[Math.max(0, st.lineChars[st.activeIdx] - 1)];
+      playKeyClick(ch === ' ');
+      prevTypedSig = sig;
+    }
+
+    let badgeNow = 0;
+    let lastBadgeType = 'ok';
+    LINES.forEach(L => L.badges.forEach(b => {
+      if (t >= b.at) { badgeNow++; lastBadgeType = b.type; }
+    }));
+    if (badgeNow > prevBadgeCount) {
+      playGlassChime(lastBadgeType);
+    }
+    prevBadgeCount = badgeNow;
+
+    let popNow = 0;
+    LINES.forEach(L => L.popups.forEach(p => { if (t >= p.from) popNow++; }));
+    if (popNow > prevPopupCount) playGlassChime('pop');
+    prevPopupCount = popNow;
+
+    const termShown = t >= TERM_START;
+    if (termShown && !prevTermShown) playWhoosh();
+    prevTermShown = termShown;
   }
 }
 
+function formatTime(t) {
+  const m = Math.floor(t / 60);
+  const s = (t % 60).toFixed(3).padStart(6, '0');
+  return `${String(m).padStart(2, '0')}:${s}`;
+}
+
 function loop(now) {
-  const dt = (now - lastFrameTs) / 1000;
-  lastFrameTs = now;
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
 
   if (isPlaying) {
     currentTime += dt;
     if (currentTime >= DURATION) {
       if (isRecording) {
         currentTime = DURATION;
-        render(currentTime);
+        render(currentTime, dt);
         stopRecording();
       } else {
         currentTime = 0;
+        if (uploadedAudioEl) {
+          uploadedAudioEl.currentTime = 0;
+        }
       }
     }
   }
 
-  render(currentTime);
+  render(currentTime, isPlaying ? dt : 0);
   scrubber.value = currentTime.toFixed(2);
-  timeLabel.textContent = `${currentTime.toFixed(2).padStart(5, '0')}s / 50.00s`;
+  timeLabel.textContent = formatTime(currentTime);
   requestAnimationFrame(loop);
 }
 
-// Controls
+function syncAudioSeek(t) {
+  if (uploadedAudioEl) {
+    uploadedAudioEl.currentTime = t;
+  }
+}
+
 playBtn.onclick = () => {
+  initAudio();
   isPlaying = !isPlaying;
+  if (uploadedAudioEl) {
+    if (isPlaying) {
+      uploadedAudioEl.currentTime = currentTime;
+      uploadedAudioEl.play();
+    } else {
+      uploadedAudioEl.pause();
+    }
+  }
+  statusText.textContent = isPlaying ? 'Memutar animasi...' : 'Dijeda.';
 };
+
 restartBtn.onclick = () => {
+  initAudio();
   currentTime = 0;
+  prevTypedSig = '';
+  prevBadgeCount = 0;
+  prevPopupCount = 0;
+  prevTermShown = false;
+  syncAudioSeek(0);
   isPlaying = true;
+  if (uploadedAudioEl) uploadedAudioEl.play();
 };
+
 scrubber.oninput = (e) => {
   currentTime = parseFloat(e.target.value);
   isPlaying = false;
-  render(currentTime);
+  if (uploadedAudioEl) uploadedAudioEl.pause();
+  syncAudioSeek(currentTime);
+  prevTypedSig = '';
+  prevBadgeCount = 99;
+  prevPopupCount = 99;
+  render(currentTime, 0);
 };
 
-// Video Export via MediaRecorder
 function stopRecording() {
   if (mediaRecorder && mediaRecorder.state !== 'inactive') {
     mediaRecorder.stop();
   }
+  if (uploadedAudioEl) uploadedAudioEl.pause();
   isRecording = false;
   isPlaying = false;
   recordBtn.disabled = false;
@@ -1128,37 +1035,57 @@ function stopRecording() {
 
 recordBtn.onclick = () => {
   if (isRecording) return;
-  const stream = canvas.captureStream(60);
-  const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-    ? 'video/webm;codecs=vp9'
+  initAudio();
+
+  const videoStream = canvas.captureStream(60);
+  const combinedStream = new MediaStream([
+    ...videoStream.getVideoTracks(),
+    ...recordDest.stream.getAudioTracks()
+  ]);
+
+  const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+    ? 'video/webm;codecs=vp9,opus'
     : 'video/webm';
 
   const chunks = [];
-  mediaRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12000000 });
+  mediaRecorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 14000000 });
   mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
   mediaRecorder.onstop = () => {
     const blob = new Blob(chunks, { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'gemini-motion-50s.webm';
+    a.download = 'knzaaax-liquid-apple-01m04s.webm';
     a.click();
-    statusText.textContent = 'Selesai! File video gemini-motion-50s.webm berhasil diunduh.';
+    statusText.textContent = 'Selesai! Video knzaaax-liquid-apple-01m04s.webm berhasil diunduh.';
   };
 
   isRecording = true;
   currentTime = 0;
+  prevTypedSig = '';
+  prevBadgeCount = 0;
+  prevPopupCount = 0;
+  prevTermShown = false;
+  cam = { x: 490, y: 175, scale: 0.55, rot: -0.10 };
+  smoothCaret = { x: CODE_X0, y: CODE_Y0 };
+
+  if (uploadedAudioEl) {
+    uploadedAudioEl.currentTime = 0;
+    uploadedAudioEl.play();
+  }
+
   isPlaying = true;
   recordBtn.disabled = true;
   playBtn.disabled = true;
   restartBtn.disabled = true;
   scrubber.disabled = true;
-  statusText.textContent = 'Sedang merekam 50 detik secara real-time... Mohon tunggu hingga selesai.';
+  statusText.textContent = 'Merekam 01:04.08 beserta efek suara... Jangan tutup tab ini.';
   mediaRecorder.start();
 };
 
 document.fonts.ready.then(() => {
-  lastFrameTs = performance.now();
+  lastTs = performance.now();
+  render(0, 0);
   requestAnimationFrame(loop);
 });
 </script>

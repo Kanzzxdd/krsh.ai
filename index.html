@@ -1,1189 +1,1166 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kanzz.rox player</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #080808;
-    --surface: rgba(255,255,255,0.04);
-    --surface-2: rgba(255,255,255,0.07);
-    --glass: rgba(20,20,24,0.82);
-    --glass-border: rgba(255,255,255,0.08);
-    --accent: #5B8DFF;
-    --accent-glow: rgba(91,141,255,0.35);
-    --text: #F0F0F2;
-    --text-muted: rgba(240,240,242,0.45);
-    --radius-xl: 28px;
-    --radius-lg: 18px;
-    --radius-md: 12px;
-    --sheet-h: 72vh;
-    --safe-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Outfit', sans-serif;
-    overflow: hidden;
-    overscroll-behavior: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* ── GRAIN OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 9999;
-  }
-
-  /* ── LAYOUT ── */
-  .page {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    gap: 0;
-    position: relative;
-  }
-
-  /* ── AMBIENT GLOW ── */
-  .ambient {
-    position: fixed; inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .ambient-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.12;
-    animation: drift 12s ease-in-out infinite alternate;
-  }
-  .ambient-blob:nth-child(1) {
-    width: 500px; height: 500px;
-    background: #3B6FF5;
-    top: -100px; left: -150px;
-    animation-delay: 0s;
-  }
-  .ambient-blob:nth-child(2) {
-    width: 400px; height: 400px;
-    background: #8B45FF;
-    bottom: -80px; right: -100px;
-    animation-delay: -4s;
-  }
-  .ambient-blob:nth-child(3) {
-    width: 300px; height: 300px;
-    background: #00C2FF;
-    top: 50%; left: 50%;
-    transform: translate(-50%,-50%);
-    animation-delay: -8s;
-    opacity: 0.06;
-  }
-  @keyframes drift {
-    from { transform: translateY(0) scale(1); }
-    to   { transform: translateY(40px) scale(1.08); }
-  }
-
-  /* ── HEADER ── */
-  .header {
-    position: fixed; top: 0; left: 0; right: 0;
-    padding: max(14px, env(safe-area-inset-top, 14px)) 20px 14px;
-    display: flex; align-items: center; justify-content: space-between;
-    z-index: 100;
-  }
-  .header-left {
-    display: flex; align-items: center; gap: 10px;
-  }
-  .logo-dot {
-    width: 8px; height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 10px var(--accent-glow);
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-  @keyframes pulse-dot {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(0.8); }
-  }
-  .logo-text {
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-  }
-  .header-btn {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--surface-2);
-    border: 1px solid var(--glass-border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-    color: var(--text-muted);
-  }
-  .header-btn:active { transform: scale(0.9); }
-  .header-btn:hover { background: rgba(255,255,255,0.1); }
-
-  /* ── PLAYER WRAPPER ── */
-  .player-wrap {
-    position: relative;
-    width: min(90vw, 90vh - 200px);
-    max-width: 560px;
-    aspect-ratio: 1/1;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow:
-      0 2px 0 rgba(255,255,255,0.06) inset,
-      0 32px 80px rgba(0,0,0,0.7),
-      0 0 0 1px var(--glass-border),
-      0 0 60px rgba(91,141,255,0.12);
-    cursor: pointer;
-    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
-    
-    /* Mencegah highlight atau popup bawaan saat ditahan lama */
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .player-wrap:active { transform: scale(0.985); }
-
-  video {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-    background: #0a0a0e;
-    
-    /* Pengaman tambahan agar tidak bisa ditekan lama */
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-    pointer-events: auto;
-  }
-
-  /* ── PLAY/PAUSE OVERLAY ── */
-  .tap-overlay {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    pointer-events: none;
-  }
-  .tap-icon {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: rgba(0,0,0,0.5);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.15);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.25s, transform 0.25s cubic-bezier(.34,1.56,.64,1);
-    pointer-events: none;
-  }
-  .tap-icon.show {
-    opacity: 1; transform: scale(1);
-  }
-  .tap-icon svg { width: 28px; height: 28px; fill: #fff; }
-
-  /* ── CONTROL BAR ── */
-  .controls {
-    width: min(90vw, 90vh - 200px);
-    max-width: 560px;
-    margin-top: 16px;
-    background: var(--glass);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-xl);
-    padding: 14px 16px 16px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  }
-
-  /* progress */
-  .progress-row {
-    display: flex; align-items: center; gap: 10px;
-    margin-bottom: 12px;
-  }
-  .time-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; color: var(--text-muted);
-    min-width: 34px;
-    white-space: nowrap;
-  }
-  .progress-track {
-    flex: 1; height: 4px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 99px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
-  .progress-track::before {
-    content: '';
-    position: absolute; inset: 0;
-    border-radius: inherit;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), #8B6FFF);
-    border-radius: 99px;
-    width: 0%;
-    transition: width 0.1s linear;
-    position: relative;
-  }
-  .progress-fill::after {
-    content: '';
-    position: absolute; right: -6px; top: 50%;
-    transform: translateY(-50%);
-    width: 12px; height: 12px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--accent-glow);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .progress-track:hover .progress-fill::after { opacity: 1; }
-
-  /* buttons row */
-  .btns-row {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 6px;
-  }
-  .ctrl-btn {
-    width: 38px; height: 38px;
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
-    border: 1px solid var(--glass-border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    color: var(--text);
-    transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
-    flex-shrink: 0;
-    position: relative;
-  }
-  .ctrl-btn:hover { background: rgba(255,255,255,0.1); }
-  .ctrl-btn:active { transform: scale(0.88); }
-  .ctrl-btn.accent {
-    background: var(--accent);
-    border-color: transparent;
-    box-shadow: 0 4px 16px var(--accent-glow);
-    width: 44px; height: 44px;
-    border-radius: var(--radius-lg);
-  }
-  .ctrl-btn.accent:hover { background: #7BA3FF; }
-  .ctrl-btn svg { width: 18px; height: 18px; fill: currentColor; }
-  .ctrl-btn.accent svg { width: 20px; height: 20px; }
-
-  /* volume row */
-  .volume-row {
-    display: flex; align-items: center; gap: 8px;
-    flex: 1;
-  }
-  .vol-track {
-    flex: 1; height: 3px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 99px;
-    cursor: pointer;
-    max-width: 80px;
-  }
-  .vol-fill {
-    height: 100%;
-    background: rgba(255,255,255,0.4);
-    border-radius: 99px;
-    width: 80%;
-    transition: width 0.1s;
-  }
-
-  /* speed chip */
-  .speed-chip {
-    background: var(--surface-2);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    padding: 6px 10px;
-    font-size: 11px; font-weight: 600;
-    color: var(--text-muted);
-    cursor: pointer;
-    height: 38px;
-    display: flex; align-items: center;
-    transition: background 0.18s, color 0.18s;
-    letter-spacing: 0.04em;
-  }
-  .speed-chip:hover { background: rgba(255,255,255,0.1); color: var(--text); }
-
-  /* ── BOTTOM SHEET ── */
-  .sheet-overlay {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0);
-    z-index: 200;
-    pointer-events: none;
-    transition: background 0.35s;
-  }
-  .sheet-overlay.open {
-    pointer-events: all;
-    background: rgba(0,0,0,0.55);
-  }
-  .sheet {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: var(--sheet-h);
-    background: rgba(14,14,18,0.92);
-    backdrop-filter: blur(32px) saturate(160%);
-    -webkit-backdrop-filter: blur(32px) saturate(160%);
-    border-top-left-radius: var(--radius-xl);
-    border-top-right-radius: var(--radius-xl);
-    border-top: 1px solid var(--glass-border);
-    transform: translateY(100%);
-    transition: transform 0.42s cubic-bezier(.32,.72,0,1);
-    z-index: 201;
-    overflow: hidden;
-    display: flex; flex-direction: column;
-    padding-bottom: var(--safe-bottom);
-    will-change: transform;
-  }
-  .sheet.open {
-    transform: translateY(0);
-  }
-
-  .sheet-handle-wrap {
-    padding: 14px 0 6px;
-    display: flex; justify-content: center;
-    cursor: grab;
-    flex-shrink: 0;
-  }
-  .sheet-handle-wrap:active { cursor: grabbing; }
-  .sheet-handle {
-    width: 40px; height: 4px;
-    background: rgba(255,255,255,0.18);
-    border-radius: 99px;
-  }
-
-  .sheet-title {
-    font-size: 17px; font-weight: 700;
-    padding: 4px 24px 16px;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-shrink: 0;
-  }
-  .sheet-title-text { letter-spacing: -0.01em; }
-  .sheet-close {
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.08);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    color: var(--text-muted);
-    transition: background 0.18s;
-  }
-  .sheet-close:hover { background: rgba(255,255,255,0.14); }
-  .sheet-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
-
-  .sheet-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 0 20px 24px;
-    overscroll-behavior: contain;
-  }
-  .sheet-body::-webkit-scrollbar { display: none; }
-
-  /* ── DOWNLOAD BTN ── */
-  .dl-btn {
-    width: 100%;
-    background: linear-gradient(135deg, var(--accent) 0%, #8B6FFF 100%);
-    border: none;
-    border-radius: var(--radius-xl);
-    padding: 17px 24px;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px; font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-    letter-spacing: 0.02em;
-    box-shadow: 0 8px 28px rgba(91,141,255,0.35);
-    transition: transform 0.18s, box-shadow 0.18s;
-    position: relative;
-    overflow: hidden;
-  }
-  .dl-btn::before {
-    content: '';
-    position: absolute; top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-    transition: left 0.5s;
-  }
-  .dl-btn:hover::before { left: 100%; }
-  .dl-btn:active { transform: scale(0.97); box-shadow: 0 4px 14px rgba(91,141,255,0.25); }
-  .dl-btn svg { width: 20px; height: 20px; fill: currentColor; }
-
-  /* ── SECTION LABEL ── */
-  .section-label {
-    font-size: 11px; font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin: 20px 0 10px;
-  }
-
-  /* ── RESOLUTION PILLS ── */
-  .res-row {
-    display: flex; gap: 8px; flex-wrap: wrap;
-  }
-  .res-pill {
-    flex: 1; min-width: 80px;
-    background: var(--surface-2);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
-    padding: 12px 8px;
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    cursor: pointer;
-    transition: background 0.18s, border-color 0.18s, transform 0.15s;
-  }
-  .res-pill:active { transform: scale(0.95); }
-  .res-pill.selected {
-    background: rgba(91,141,255,0.14);
-    border-color: rgba(91,141,255,0.5);
-  }
-  .res-name {
-    font-size: 14px; font-weight: 700;
-    color: var(--text);
-  }
-  .res-size {
-    font-size: 10px; color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .res-pill.selected .res-name { color: var(--accent); }
-  .res-badge {
-    font-size: 9px; font-weight: 700;
-    background: var(--accent);
-    color: #fff;
-    padding: 2px 6px;
-    border-radius: 99px;
-    letter-spacing: 0.06em;
-  }
-
-  /* ── ACTION GRID ── */
-  .action-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 4px;
-  }
-  .action-item {
-    background: var(--surface-2);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
-    padding: 14px 8px;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    cursor: pointer;
-    transition: background 0.18s, transform 0.15s;
-  }
-  .action-item:active { transform: scale(0.93); }
-  .action-item:hover { background: rgba(255,255,255,0.07); }
-  .action-icon {
-    width: 38px; height: 38px;
-    border-radius: var(--radius-md);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .action-icon svg { width: 18px; height: 18px; }
-  .action-label {
-    font-size: 11px; font-weight: 500;
-    color: var(--text-muted);
-    text-align: center;
-    line-height: 1.3;
-  }
-
-  /* ── SHEET OPEN TRIGGER ── */
-  .sheet-trigger {
-    position: fixed;
-    bottom: calc(28px + var(--safe-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex; align-items: center; gap: 8px;
-    background: var(--glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 99px;
-    padding: 10px 18px;
-    cursor: pointer;
-    color: var(--text-muted);
-    font-size: 12px; font-weight: 500;
-    transition: transform 0.2s, opacity 0.2s, background 0.18s;
-    z-index: 100;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  }
-  .sheet-trigger:hover { background: rgba(30,30,36,0.9); color: var(--text); }
-  .sheet-trigger:active { transform: translateX(-50%) scale(0.95); }
-  .sheet-trigger svg { width: 14px; height: 14px; fill: var(--accent); }
-  .sheet-trigger.hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(16px); }
-
-  /* ── RIPPLE ── */
-  @keyframes ripple {
-    from { transform: scale(0); opacity: 0.4; }
-    to   { transform: scale(4); opacity: 0; }
-  }
-  .ripple {
-    position: absolute; border-radius: 50%;
-    background: rgba(255,255,255,0.25);
-    animation: ripple 0.55s ease-out forwards;
-    pointer-events: none;
-  }
-
-  /* ── INFO ROW ── */
-  .info-row {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 14px;
-  }
-  .info-row-label { font-size: 12px; color: var(--text-muted); }
-  .info-row-val {
-    font-size: 13px; font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text);
-  }
-  .info-row-val span { color: var(--accent); }
-
-  /* ── TOAST ── */
-  .toast {
-    position: fixed;
-    top: 70px; left: 50%;
-    transform: translateX(-50%) translateY(-20px);
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    border-radius: 99px;
-    padding: 9px 18px;
-    font-size: 12px; font-weight: 500;
-    color: var(--text);
-    opacity: 0;
-    transition: opacity 0.25s, transform 0.25s;
-    z-index: 9000;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  .toast.show {
-    opacity: 1; transform: translateX(-50%) translateY(0);
-  }
-
-  /* ── PASSCODE MODAL ── */
-  .passcode-modal {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.75);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 9999;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .passcode-modal.show {
-    opacity: 1; pointer-events: all;
-  }
-  .passcode-content {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-xl);
-    padding: 24px;
-    width: 90%;
-    max-width: 320px;
-    text-align: center;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
-    transform: scale(0.9);
-    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
-  }
-  .passcode-modal.show .passcode-content {
-    transform: scale(1);
-  }
-  .passcode-title {
-    font-size: 16px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em;
-  }
-  .passcode-desc {
-    font-size: 12px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.4;
-  }
-  .passcode-input {
-    width: 100%;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    padding: 14px;
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 20px;
-    text-align: center;
-    letter-spacing: 0.15em;
-    margin-bottom: 20px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .passcode-input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 12px var(--accent-glow);
-  }
-  .passcode-btns {
-    display: flex; gap: 10px;
-  }
-  .passcode-btn {
-    flex: 1;
-    padding: 12px;
-    border-radius: var(--radius-md);
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px; font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: background 0.2s, transform 0.1s;
-  }
-  .passcode-btn:active { transform: scale(0.96); }
-  .passcode-btn.cancel {
-    background: rgba(255,255,255,0.08);
-    color: var(--text-muted);
-  }
-  .passcode-btn.cancel:hover { background: rgba(255,255,255,0.12); }
-  .passcode-btn.submit {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 4px 12px var(--accent-glow);
-  }
-  .passcode-btn.submit:hover { background: #7BA3FF; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 480px) {
-    .player-wrap {
-      width: 95vw;
-      max-width: 95vw;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Motion Designer - 50s Exact Recreation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0f14;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: 100%;
+      max-width: 1080px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #eaeae2;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .controls {
-      width: 95vw;
-      max-width: 95vw;
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #161922;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
     }
-    :root { --sheet-h: 80vh; }
-  }
-  @media (min-height: 800px) {
-    .player-wrap { width: min(85vw, 70vh); }
-    .controls { width: min(85vw, 70vh); }
-  }
-</style>
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover { filter: brightness(1.12); }
+    button.secondary { background: #2a2f3d; }
+    button.record { background: #c8e620; color: #111; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: #c8e620;
+      cursor: pointer;
+    }
+    .time-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #b4bcd0;
+      min-width: 115px;
+      text-align: right;
+    }
+    .status {
+      font-size: 12px;
+      color: #9ca3af;
+      width: 100%;
+    }
+  </style>
 </head>
 <body>
 
-<!-- Ambient blobs -->
-<div class="ambient">
-  <div class="ambient-blob"></div>
-  <div class="ambient-blob"></div>
-  <div class="ambient-blob"></div>
-</div>
-
-<!-- Header -->
-<header class="header">
-  <div class="header-left">
-    <div class="logo-dot"></div>
-    <span class="logo-text">Kanzz.rox player</span>
-  </div>
-  <div class="header-btn" id="settingsBtn" title="Settings">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 8a4 4 0 100 8 4 4 0 000-8zm-9.5 4a9.5 9.5 0 1119 0 9.5 9.5 0 01-19 0zm9.5-1.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
-    </svg>
-  </div>
-</header>
-
-<!-- Main page -->
-<div class="page" id="page">
-
-  <!-- Player -->
-  <div class="player-wrap" id="playerWrap">
-    <video id="vid" loop playsinline muted
-      src="https://kanzzxdd.github.io/krsh.ai/in-another-life-Kanzzrox.mp4">
-    </video>
-    <div class="tap-overlay">
-      <div class="tap-icon" id="tapIcon">
-        <svg viewBox="0 0 24 24" id="tapSvg"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-    </div>
+  <div class="stage-wrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
   </div>
 
-  <!-- Controls -->
-  <div class="controls" id="controls">
-    <!-- Progress -->
-    <div class="progress-row">
-      <span class="time-label" id="timeCur">0:00</span>
-      <div class="progress-track" id="progressTrack">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <span class="time-label" id="timeTot">0:00</span>
-    </div>
-    <!-- Buttons -->
-    <div class="btns-row">
-      <!-- Volume -->
-      <div class="ctrl-btn" id="volBtn" title="Mute/Unmute">
-        <svg viewBox="0 0 24 24" id="volIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-      </div>
-      <div class="volume-row">
-        <div class="vol-track" id="volTrack"><div class="vol-fill" id="volFill"></div></div>
-      </div>
-      <!-- Play/Pause -->
-      <div class="ctrl-btn accent" id="playBtn" title="Play/Pause">
-        <svg viewBox="0 0 24 24" id="playIcon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-      </div>
-      <!-- Speed -->
-      <div class="speed-chip" id="speedChip">1×</div>
-      <!-- Fullscreen -->
-      <div class="ctrl-btn" id="fsBtn" title="Fullscreen">
-        <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-      </div>
-      <!-- Download shortcut -->
-      <div class="ctrl-btn" id="dlShortBtn" title="Download">
-        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      </div>
-    </div>
+  <div class="controls">
+    <button id="playBtn">Play / Pause</button>
+    <button id="restartBtn" class="secondary">Ulang (00:00)</button>
+    <input id="scrubber" type="range" min="0" max="50" step="0.01" value="0" />
+    <span class="time-label" id="timeLabel">00.00s / 50.00s</span>
+    <button id="recordBtn" class="record">Rekam & Download 50s (.webm)</button>
+    <div class="status" id="statusText">Siap diputar. Durasi total: 50.0 detik (60 FPS, 1920×1080).</div>
   </div>
-</div>
-
-<!-- Sheet trigger -->
-<div class="sheet-trigger" id="sheetTrigger">
-  <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-  <span>Download &amp; More</span>
-  <svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:var(--text-muted)"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-</div>
-
-<!-- Bottom Sheet -->
-<div class="sheet-overlay" id="sheetOverlay">
-  <div class="sheet" id="sheet">
-    <!-- Handle -->
-    <div class="sheet-handle-wrap" id="sheetHandle">
-      <div class="sheet-handle"></div>
-    </div>
-    <!-- Title -->
-    <div class="sheet-title">
-      <span class="sheet-title-text">Download &amp; Share</span>
-      <div class="sheet-close" id="sheetClose">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </div>
-    </div>
-    <!-- Scrollable body -->
-    <div class="sheet-body">
-      <!-- Download CTA -->
-      <button class="dl-btn" id="dlMainBtn">
-        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Download Video
-      </button>
-
-      <!-- Resolution -->
-      <div class="section-label">Pilih Resolusi</div>
-      <div class="res-row">
-        <div class="res-pill selected" data-res="1080">
-          <span class="res-name">1080p</span>
-          <span class="res-size">12.95 MB</span>
-          <span class="res-badge">FHD</span>
-        </div>
-      </div>
-
-      <!-- File info -->
-      <div class="info-row">
-        <span class="info-row-label">Ukuran file dipilih</span>
-        <span class="info-row-val"><span id="selectedSize">12.95</span> MB · 1080p FHD</span>
-      </div>
-
-      <!-- Actions -->
-      <div class="section-label">Lainnya</div>
-      <div class="action-grid">
-        <div class="action-item" id="shareBtn">
-          <div class="action-icon" style="background:rgba(0,194,255,0.12)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#00C2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
-          </div>
-          <span class="action-label">Share</span>
-        </div>
-        <div class="action-item" id="bookmarkBtn">
-          <div class="action-icon" style="background:rgba(255,196,0,0.12)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
-            </svg>
-          </div>
-          <span class="action-label">Simpan</span>
-        </div>
-        <div class="action-item" id="copyLinkBtn">
-          <div class="action-icon" style="background:rgba(91,141,255,0.12)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#5B8DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
-              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
-            </svg>
-          </div>
-          <span class="action-label">Copy Link</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Beautiful Passcode Modal (Untuk perlindungan ganda) -->
-<div class="passcode-modal" id="passcodeModal">
-  <div class="passcode-content">
-    <div class="passcode-title">Masukkan Passcode</div>
-    <div class="passcode-desc">Passcode diperlukan untuk mengunduh berkas video ini secara resmi.</div>
-    <input type="password" class="passcode-input" id="passcodeInput" placeholder="•••••" maxlength="5" inputmode="numeric">
-    <div class="passcode-btns">
-      <button class="passcode-btn cancel" id="passcodeCancel">Batal</button>
-      <button class="passcode-btn submit" id="passcodeSubmit">Unduh</button>
-    </div>
-  </div>
-</div>
-
-<!-- Toast -->
-<div class="toast" id="toast"></div>
 
 <script>
-  // ── ELEMENTS ──
-  const vid = document.getElementById('vid');
-  const playBtn = document.getElementById('playBtn');
-  const playIcon = document.getElementById('playIcon');
-  const playerWrap = document.getElementById('playerWrap');
-  const tapIcon = document.getElementById('tapIcon');
-  const tapSvg = document.getElementById('tapSvg');
-  const progressFill = document.getElementById('progressFill');
-  const progressTrack = document.getElementById('progressTrack');
-  const timeCur = document.getElementById('timeCur');
-  const timeTot = document.getElementById('timeTot');
-  const volBtn = document.getElementById('volBtn');
-  const volIcon = document.getElementById('volIcon');
-  const volTrack = document.getElementById('volTrack');
-  const volFill = document.getElementById('volFill');
-  const fsBtn = document.getElementById('fsBtn');
-  const speedChip = document.getElementById('speedChip');
-  const sheetTrigger = document.getElementById('sheetTrigger');
-  const sheetOverlay = document.getElementById('sheetOverlay');
-  const sheet = document.getElementById('sheet');
-  const sheetClose = document.getElementById('sheetClose');
-  const sheetHandle = document.getElementById('sheetHandle');
-  const dlMainBtn = document.getElementById('dlMainBtn');
-  const dlShortBtn = document.getElementById('dlShortBtn');
-  const toast = document.getElementById('toast');
-  const resPills = document.querySelectorAll('.res-pill');
-  const selectedSize = document.getElementById('selectedSize');
-  const shareBtn = document.getElementById('shareBtn');
-  const bookmarkBtn = document.getElementById('bookmarkBtn');
-  const copyLinkBtn = document.getElementById('copyLinkBtn');
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const W = 1920, H = 1080;
+const DURATION = 50.0;
 
-  // Passcode Elements
-  const passcodeModal = document.getElementById('passcodeModal');
-  const passcodeInput = document.getElementById('passcodeInput');
-  const passcodeCancel = document.getElementById('passcodeCancel');
-  const passcodeSubmit = document.getElementById('passcodeSubmit');
+const playBtn = document.getElementById('playBtn');
+const restartBtn = document.getElementById('restartBtn');
+const scrubber = document.getElementById('scrubber');
+const timeLabel = document.getElementById('timeLabel');
+const recordBtn = document.getElementById('recordBtn');
+const statusText = document.getElementById('statusText');
 
-  // ── STATE ──
-  let speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
-  let speedIdx = 2;
-  let sheetOpen = false;
-  let toastTimeout;
+let currentTime = 0;
+let isPlaying = true;
+let lastFrameTs = performance.now();
+let isRecording = false;
+let mediaRecorder = null;
 
-  // ── PREVENT CONTEXT MENU (ANTI LONG-PRESS DOWNLOAD) ──
-  // Mematikan klik kanan dan long-press di pemutar video
-  vid.addEventListener('contextmenu', (e) => e.preventDefault());
-  playerWrap.addEventListener('contextmenu', (e) => e.preventDefault());
+// --- Easing & Math Helpers ---
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (t, start, end) => clamp((t - start) / (end - start), 0, 1);
 
-  // ── VIDEO ──
-  vid.volume = 0.8;
-  vid.play().catch(() => {});
+const easeLinear = t => t;
+const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutExpo = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+const easeOutBack = t => {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+const easeOutElastic = t => {
+  if (t === 0 || t === 1) return t;
+  const c4 = (2 * Math.PI) / 3;
+  return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * c4) + 1;
+};
+const easeOutBounce = t => {
+  const n1 = 7.5625, d1 = 2.75;
+  if (t < 1 / d1) return n1 * t * t;
+  if (t < 2 / d1) return n1 * (t -= 1.5 / d1) * t + 0.75;
+  if (t < 2.5 / d1) return n1 * (t -= 2.25 / d1) * t + 0.9375;
+  return n1 * (t -= 2.625 / d1) * t + 0.984375;
+};
 
-  function fmt(s) {
-    const m = Math.floor(s / 60);
-    const ss = Math.floor(s % 60).toString().padStart(2,'0');
-    return `${m}:${ss}`;
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawCreamBg() {
+  const grad = ctx.createRadialGradient(W/2, H/2, 180, W/2, H/2, 1250);
+  grad.addColorStop(0, '#F3F2EC');
+  grad.addColorStop(0.7, '#E6E5DC');
+  grad.addColorStop(1, '#D3D3C8');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(0,0,0,0.035)';
+  ctx.lineWidth = 1.5;
+  for (let x = 120; x < W; x += 120) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
   }
-
-  function updatePlayIcon(paused) {
-    playIcon.innerHTML = paused
-      ? '<path d="M8 5v14l11-7z"/>'
-      : '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-    tapSvg.innerHTML = paused
-      ? '<path d="M8 5v14l11-7z"/>'
-      : '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+  for (let y = 120; y < H; y += 120) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
   }
+}
 
-  vid.addEventListener('timeupdate', () => {
-    if (!vid.duration) return;
-    const pct = (vid.currentTime / vid.duration) * 100;
-    progressFill.style.width = pct + '%';
-    timeCur.textContent = fmt(vid.currentTime);
-    timeTot.textContent = fmt(vid.duration);
-  });
+function drawHUD(sceneLabel, t, dark = false) {
+  const col = dark ? 'rgba(255,255,255,0.45)' : 'rgba(20,20,20,0.45)';
+  ctx.fillStyle = col;
+  ctx.font = '600 16px "JetBrains Mono", monospace';
+  ctx.textBaseline = 'middle';
 
-  vid.addEventListener('play',  () => updatePlayIcon(false));
-  vid.addEventListener('pause', () => updatePlayIcon(true));
+  ctx.textAlign = 'left';
+  ctx.fillText('GEMINI // MOTION REEL', 70, 56);
+  ctx.fillText(sceneLabel, 70, H - 52);
 
-  // tap player → toggle play/pause
-  let tapTimer;
-  playerWrap.addEventListener('click', (e) => {
-    addRipple(e, playerWrap);
-    if (vid.paused) { vid.play(); } else { vid.pause(); }
-    tapIcon.classList.add('show');
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => tapIcon.classList.remove('show'), 800);
-  });
+  const secs = Math.floor(t);
+  const frames = Math.floor((t - secs) * 60);
+  const tc = `00:00:${String(secs).padStart(2,'0')}:${String(frames).padStart(2,'0')}`;
+  ctx.textAlign = 'right';
+  ctx.fillText(tc, W - 70, 56);
+  ctx.fillText('EDITED BY GEMINI // 60 FPS', W - 70, H - 52);
+}
 
-  // play button
-  playBtn.addEventListener('click', (e) => {
-    addRipple(e, playBtn);
-    if (vid.paused) { vid.play(); } else { vid.pause(); }
-  });
-
-  // progress scrub
-  let scrubbing = false;
-  function scrubTo(e) {
-    const rect = progressTrack.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-    const pct = Math.max(0, Math.min(1, x / rect.width));
-    vid.currentTime = pct * vid.duration;
+function drawGeminiSparkle(cx, cy, r, fillStyle, glow = false) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (glow) {
+    ctx.shadowColor = typeof fillStyle === 'string' ? fillStyle : '#4f8cff';
+    ctx.shadowBlur = 40;
   }
-  progressTrack.addEventListener('mousedown', (e) => { scrubbing = true; scrubTo(e); });
-  progressTrack.addEventListener('touchstart', (e) => { scrubbing = true; scrubTo(e); }, {passive:true});
-  document.addEventListener('mousemove', (e) => { if (scrubbing) scrubTo(e); });
-  document.addEventListener('touchmove', (e) => { if (scrubbing) scrubTo(e); }, {passive:true});
-  document.addEventListener('mouseup', () => scrubbing = false);
-  document.addEventListener('touchend', () => scrubbing = false);
+  ctx.beginPath();
+  ctx.moveTo(0, -r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.quadraticCurveTo(0, 0, 0, r);
+  ctx.quadraticCurveTo(0, 0, -r, 0);
+  ctx.quadraticCurveTo(0, 0, 0, -r);
+  ctx.closePath();
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+  ctx.restore();
+}
 
-  // volume
-  let volScrubbing = false;
-  function setVol(e) {
-    const rect = volTrack.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-    const pct = Math.max(0, Math.min(1, x / rect.width));
-    vid.volume = pct;
-    volFill.style.width = (pct * 100) + '%';
-    vid.muted = pct === 0;
-    updateVolIcon();
+// Precompute 400 particles for Scene 12
+const PARTICLES = Array.from({ length: 400 }, (_, i) => {
+  const u = (i / 400) * Math.PI * 2 * 13;
+  const v = (i / 400) * Math.PI * 2;
+  // Sparkle target perimeter
+  const seg = Math.floor((i / 400) * 4);
+  const st = ((i / 400) * 4) - seg;
+  let sx = 0, sy = 0;
+  const R = 270;
+  if (seg === 0) {
+    sx = Math.pow(st, 2) * R;
+    sy = -Math.pow(1 - st, 2) * R;
+  } else if (seg === 1) {
+    sx = Math.pow(1 - st, 2) * R;
+    sy = Math.pow(st, 2) * R;
+  } else if (seg === 2) {
+    sx = -Math.pow(st, 2) * R;
+    sy = Math.pow(1 - st, 2) * R;
+  } else {
+    sx = -Math.pow(1 - st, 2) * R;
+    sy = -Math.pow(st, 2) * R;
   }
-  volTrack.addEventListener('mousedown', (e) => { volScrubbing = true; setVol(e); });
-  volTrack.addEventListener('touchstart', (e) => { volScrubbing = true; setVol(e); }, {passive:true});
-  document.addEventListener('mousemove', (e) => { if (volScrubbing) setVol(e); });
-  document.addEventListener('touchmove', (e) => { if (volScrubbing) setVol(e); }, {passive:true});
-  document.addEventListener('mouseup', () => volScrubbing = false);
-  document.addEventListener('touchend', () => volScrubbing = false);
+  const jitterR = ((i * 37) % 100) / 100 * 35;
+  const jitterA = ((i * 73) % 360) * Math.PI / 180;
+  return {
+    u, v,
+    sx: sx + Math.cos(jitterA) * jitterR * 0.4,
+    sy: sy + Math.sin(jitterA) * jitterR * 0.4,
+    color: i % 12 === 0 ? '#ef4444' : (i % 5 === 0 ? '#60a5fa' : '#ffffff')
+  };
+});
 
-  volBtn.addEventListener('click', (e) => {
-    addRipple(e, volBtn);
-    vid.muted = !vid.muted;
-    volFill.style.width = vid.muted ? '0%' : (vid.volume * 100) + '%';
-    updateVolIcon();
-  });
+// Precompute stars for Scene 14
+const STARS = Array.from({ length: 85 }, (_, i) => ({
+  x: ((i * 197.3) % 1) * W,
+  y: ((i * 311.7) % 1) * H,
+  r: 1 + (i % 3) * 0.9,
+  phase: i * 0.7
+}));
 
-  function updateVolIcon() {
-    volIcon.innerHTML = (vid.muted || vid.volume === 0)
-      ? '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>'
-      : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
-  }
+function render(t) {
+  ctx.clearRect(0, 0, W, H);
 
-  // fullscreen
-  fsBtn.addEventListener('click', (e) => {
-    addRipple(e, fsBtn);
-    if (!document.fullscreenElement) {
-      (playerWrap.requestFullscreen || playerWrap.webkitRequestFullscreen || (() => {})).call(playerWrap);
-    } else {
-      (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
-    }
-  });
+  // =====================================================
+  // SCENE 01: INTRO ORBIT (0.0s - 3.5s)
+  // =====================================================
+  if (t < 3.5) {
+    drawCreamBg();
+    const p = norm(t, 0, 3.5);
+    const expand = p < 0.5 ? easeOutExpo(p / 0.5) : 1 - easeInOutCubic((p - 0.5) / 0.5);
 
-  // speed
-  speedChip.addEventListener('click', () => {
-    speedIdx = (speedIdx + 1) % speeds.length;
-    const s = speeds[speedIdx];
-    vid.playbackRate = s;
-    speedChip.textContent = s + '×';
-  });
+    const cx = W / 2, cy = H / 2;
+    const orbitR = 320 * expand;
 
-  // ── SHEET ──
-  function openSheet() {
-    sheetOpen = true;
-    sheetOverlay.classList.add('open');
-    sheet.classList.add('open');
-    sheetTrigger.classList.add('hidden');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSheet() {
-    sheetOpen = false;
-    sheetOverlay.classList.remove('open');
-    sheet.classList.remove('open');
-    sheetTrigger.classList.remove('hidden');
-    document.body.style.overflow = '';
-  }
+    if (expand > 0.02) {
+      // Outer lime ring
+      ctx.save();
+      ctx.strokeStyle = 'rgba(200, 230, 32, 0.75)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, orbitR, 0, Math.PI * 2);
+      ctx.stroke();
 
-  sheetTrigger.addEventListener('click', openSheet);
-  sheetClose.addEventListener('click', closeSheet);
-  sheetOverlay.addEventListener('click', (e) => {
-    if (e.target === sheetOverlay) closeSheet();
-  });
-  dlShortBtn.addEventListener('click', openSheet);
+      // Tilted ellipse ring
+      ctx.strokeStyle = 'rgba(30, 30, 30, 0.2)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, orbitR * 0.65, orbitR * 0.25, -0.15, 0, Math.PI * 2);
+      ctx.stroke();
 
-  // drag to close
-  let dragStart = null, dragCurrent = 0;
-  function onDragStart(e) {
-    dragStart = e.touches ? e.touches[0].clientY : e.clientY;
-    sheet.style.transition = 'none';
-  }
-  function onDragMove(e) {
-    if (dragStart === null) return;
-    dragCurrent = (e.touches ? e.touches[0].clientY : e.clientY) - dragStart;
-    if (dragCurrent < 0) dragCurrent = 0;
-    sheet.style.transform = `translateY(${dragCurrent}px)`;
-  }
-  function onDragEnd() {
-    if (dragStart === null) return;
-    sheet.style.transition = '';
-    sheet.style.transform = '';
-    if (dragCurrent > 100) closeSheet();
-    dragStart = null;
-    dragCurrent = 0;
-  }
-  sheetHandle.addEventListener('mousedown', onDragStart);
-  sheetHandle.addEventListener('touchstart', onDragStart, {passive:true});
-  document.addEventListener('mousemove', onDragMove);
-  document.addEventListener('touchmove', (e) => {
-    if (dragStart !== null) { e.preventDefault(); onDragMove(e); }
-  }, {passive:false});
-  document.addEventListener('mouseup', onDragEnd);
-  document.addEventListener('touchend', onDragEnd);
+      // 8 radial black nodes
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + p * 0.8;
+        const dist = 165 * expand;
+        const nx = cx + Math.cos(ang) * dist;
+        const ny = cy + Math.sin(ang) * dist;
+        ctx.strokeStyle = 'rgba(20, 20, 20, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
 
-  // swipe up from bottom to open
-  let swipeStartY = null;
-  document.addEventListener('touchstart', (e) => {
-    swipeStartY = e.touches[0].clientY;
-  }, {passive:true});
-  document.addEventListener('touchend', (e) => {
-    if (swipeStartY === null) return;
-    const dy = swipeStartY - e.changedTouches[0].clientY;
-    if (dy > 60 && e.changedTouches[0].clientY > window.innerHeight * 0.7 && !sheetOpen) {
-      openSheet();
-    }
-    swipeStartY = null;
-  }, {passive:true});
-
-  // ── RESOLUTION ──
-  const resSizes = { '1080': '12.95' };
-  resPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      resPills.forEach(p => p.classList.remove('selected'));
-      pill.classList.add('selected');
-      selectedSize.textContent = resSizes[pill.dataset.res];
-    });
-  });
-
-  // ── ACTIONS & TOAST ──
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
-  }
-
-  // ── PASSCODE PROTECTED DOWNLOAD FLOW ──
-  function openPasscodeModal() {
-    passcodeInput.value = '';
-    passcodeModal.classList.add('show');
-    passcodeInput.focus();
-  }
-
-  function closePasscodeModal() {
-    passcodeModal.classList.remove('show');
-    passcodeInput.value = '';
-  }
-
-  // Pemicu Klik Download Utama
-  dlMainBtn.addEventListener('click', () => {
-    openPasscodeModal();
-  });
-
-  passcodeCancel.addEventListener('click', () => {
-    closePasscodeModal();
-  });
-
-  // Memproses validasi passcode
-  async function handlePasscodeSubmit() {
-    const code = passcodeInput.value.trim();
-    if (code === "82612") {
-      closePasscodeModal();
-      showToast('🔑 Akses disetujui! Mempersiapkan unduhan...');
-      
-      try {
-        const response = await fetch("https://kanzzxdd.github.io/krsh.ai/in-another-life-Kanzzrox.mp4");
-        if (!response.ok) throw new Error('Download failed');
-        
-        const blob = await response.blob();
-        const localUrl = window.URL.createObjectURL(blob);
-        
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = localUrl;
-        a.download = "in-another-life-Kanzz.rox.mp4";
-        document.body.appendChild(a);
-        a.click();
-        
-        window.URL.revokeObjectURL(localUrl);
-        document.body.removeChild(a);
-        showToast('✅ Unduhan dimulai otomatis!');
-      } catch (err) {
-        // Fallback aman jika terjadi isu CORS di browser eksternal
-        const a = document.createElement('a');
-        a.href = "https://kanzzxdd.github.io/krsh.ai/in-another-life-Kanzzrox.mp4";
-        a.download = "in-another-life-Kanzz.rox.mp4";
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast('⬇ Mengunduh (Metode Cadangan)...');
+        ctx.fillStyle = '#141414';
+        ctx.beginPath(); ctx.arc(nx, ny, 14 * expand, 0, Math.PI * 2); ctx.fill();
       }
+      ctx.restore();
+    }
+
+    // Center lime dot
+    const dotR = 26 + Math.sin(t * 6) * 4 + expand * 18;
+    ctx.fillStyle = '#C8E620';
+    ctx.beginPath(); ctx.arc(cx, cy, dotR, 0, Math.PI * 2); ctx.fill();
+
+    drawHUD('01 / INTRO', t, false);
+  }
+
+  // =====================================================
+  // SCENE 02: DEADLINE CHAOS (3.5s - 7.5s)
+  // =====================================================
+  else if (t < 7.5) {
+    drawCreamBg();
+    const p = norm(t, 3.5, 7.5);
+    const enter = easeOutExpo(norm(t, 3.5, 4.3));
+
+    // Title: Deadline
+    ctx.save();
+    ctx.translate(W/2, H/2 - 35);
+    ctx.scale(0.85 + 0.15 * enter, 0.85 + 0.15 * enter);
+    ctx.globalAlpha = enter;
+    ctx.fillStyle = '#111';
+    ctx.font = 'italic 400 185px "Instrument Serif", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Deadline', 0, 0);
+    ctx.restore();
+
+    // Countdown pill
+    const pillY = H/2 + 95;
+    ctx.save();
+    ctx.fillStyle = '#111';
+    roundRect(W/2 - 225, pillY - 34, 450, 68, 34);
+    ctx.fill();
+
+    // Blinking red dot
+    ctx.fillStyle = Math.sin(t * 14) > 0 ? '#ef4444' : '#7f1d1d';
+    ctx.beginPath(); ctx.arc(W/2 - 180, pillY, 7, 0, Math.PI * 2); ctx.fill();
+
+    // Countdown value from 52:31:59 -> 03:12:08
+    const cd = easeOutExpo(norm(t, 3.8, 6.2));
+    const totalSec = Math.round(lerp(52 * 3600 + 31 * 60 + 59, 3 * 3600 + 12 * 60 + 8, cd));
+    const hh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const ss = String(totalSec % 60).padStart(2, '0');
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '600 26px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`SISA WAKTU  ${hh}:${mm}:${ss}`, W/2 + 12, pillY + 2);
+    ctx.restore();
+
+    // 7 Floating Task Cards
+    const cards = [
+      { title: 'Tugas Mingguan', sub: '14 JAM LAGI', x: W/2 - 40, y: 240, col: '#f59e0b', delay: 0.05 },
+      { title: 'Tubes Java OOP', sub: 'BESOK 08:00', x: 430, y: 360, col: '#ef4444', delay: 0.12 },
+      { title: 'Dashboard Next.js', sub: 'HARI INI', x: W - 430, y: 310, col: '#ef4444', delay: 0.18 },
+      { title: 'Analisis Regresi', sub: '2 HARI LAGI', x: 350, y: 650, col: '#22c55e', delay: 0.24 },
+      { title: 'Laporan Magang', sub: '3 HARI LAGI', x: W - 360, y: 640, col: '#22c55e', delay: 0.30 },
+      { title: 'Bot Telegram', sub: 'MALAM INI', x: 640, y: 835, col: '#ef4444', delay: 0.36 },
+      { title: 'ERD + DFD', sub: 'BESOK SIANG', x: W - 620, y: 830, col: '#f59e0b', delay: 0.42 },
+    ];
+
+    cards.forEach((c, idx) => {
+      const cp = easeOutBack(norm(p, c.delay, c.delay + 0.35));
+      if (cp <= 0) return;
+      const floatY = Math.sin(t * 2.5 + idx) * 7;
+      ctx.save();
+      ctx.translate(c.x, c.y + floatY + (1 - cp) * 40);
+      ctx.scale(cp, cp);
+      ctx.globalAlpha = clamp(cp);
+      ctx.shadowColor = 'rgba(0,0,0,0.08)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#ffffff';
+      roundRect(-145, -42, 290, 84, 18);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = c.col;
+      ctx.beginPath(); ctx.arc(-112, -10, 7, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#111';
+      ctx.font = '700 21px "Inter", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(c.title, -92, -10);
+
+      ctx.fillStyle = '#777';
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      ctx.fillText(c.sub, -92, 18);
+      ctx.restore();
+    });
+
+    drawHUD('02 / DEADLINE', t, false);
+  }
+
+  // =====================================================
+  // SCENE 03: HOOK TYPOGRAPHY (7.5s - 10.5s)
+  // =====================================================
+  else if (t < 10.5) {
+    drawCreamBg();
+    const enter1 = easeOutExpo(norm(t, 7.5, 8.2));
+    const enter2 = easeOutExpo(norm(t, 7.8, 8.6));
+    const hi = easeOutExpo(norm(t, 8.4, 9.2));
+
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Line 1
+    ctx.globalAlpha = enter1;
+    ctx.fillStyle = '#111';
+    ctx.font = '800 84px "Inter", sans-serif';
+    ctx.fillText('Bangun karya teknis,', W/2, H/2 - 58 + (1 - enter1) * 28);
+
+    // Line 2 + Lime highlight behind "mencekik."
+    ctx.globalAlpha = enter2;
+    const y2 = H/2 + 52 + (1 - enter2) * 28;
+    const prefix = 'sebelum deadline ';
+    const target = 'mencekik.';
+
+    ctx.font = 'italic 400 88px "Instrument Serif", serif';
+    const w1 = ctx.measureText(prefix).width;
+    ctx.font = 'italic 700 88px "Instrument Serif", serif';
+    const w2 = ctx.measureText(target).width;
+    const totalW = w1 + w2;
+    const startX = W/2 - totalW/2;
+
+    // Highlighter box
+    ctx.fillStyle = '#C8E620';
+    roundRect(startX + w1 - 10, y2 - 48, (w2 + 24) * hi, 92, 10);
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#111';
+    ctx.font = 'italic 400 88px "Instrument Serif", serif';
+    ctx.fillText(prefix, startX, y2);
+    ctx.font = 'italic 700 88px "Instrument Serif", serif';
+    ctx.fillText(target, startX + w1, y2);
+    ctx.restore();
+
+    drawHUD('03 / STATEMENT', t, false);
+  }
+
+  // =====================================================
+  // SCENE 04: PRICING FORMULA (10.5s - 15.0s)
+  // =====================================================
+  else if (t < 15.0) {
+    drawCreamBg();
+    const enter = easeOutExpo(norm(t, 10.5, 11.4));
+    const calc = easeOutExpo(norm(t, 11.2, 13.6));
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.fillText('FORMULA TERBUKA // HARGA TRANSPARAN', W/2, 225);
+
+    // Title
+    ctx.font = '800 72px "Inter", sans-serif';
+    const t1 = 'Harga dihitung, ';
+    const t2 = 'bukan ditebak.';
+    const tw1 = ctx.measureText(t1).width;
+    ctx.font = 'italic 400 76px "Instrument Serif", serif';
+    const tw2 = ctx.measureText(t2).width;
+    const sx = W/2 - (tw1 + tw2)/2;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#111';
+    ctx.font = '800 72px "Inter", sans-serif';
+    ctx.fillText(t1, sx, 305);
+    ctx.font = 'italic 400 76px "Instrument Serif", serif';
+    ctx.fillText(t2, sx + tw1, 305);
+
+    // 5 Formula Cards
+    const boxes = [
+      { val: `${Math.round(20 * calc)}`, sub: 'ESTIMASI JAM' },
+      { val: `Rp ${Math.round(25 * calc)}rb`, sub: 'TARIF STANDAR' },
+      { val: `${(1 + 0.5 * calc).toFixed(1).replace('.', ',')}×`, sub: 'KOMPLEKSITAS' },
+      { val: `${(1 + 0.4 * calc).toFixed(1).replace('.', ',')}×`, sub: 'URGENCY' },
+      { val: `Rp ${Math.round(50 * calc)}rb`, sub: 'INFRA & SETUP' },
+    ];
+    const bw = 240, bh = 165, gap = 64;
+    const startX = W/2 - (boxes.length * bw + (boxes.length - 1) * gap) / 2;
+    const by = 435;
+
+    boxes.forEach((b, i) => {
+      const bp = easeOutBack(norm(t, 10.7 + i * 0.14, 11.3 + i * 0.14));
+      const bx = startX + i * (bw + gap);
+      ctx.save();
+      ctx.translate(bx + bw/2, by + bh/2);
+      ctx.scale(bp, bp);
+      ctx.shadowColor = 'rgba(0,0,0,0.06)';
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = '#ffffff';
+      roundRect(-bw/2, -bh/2, bw, bh, 20);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#111';
+      ctx.font = '800 44px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.val, 0, -10);
+
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '600 14px "JetBrains Mono", monospace';
+      ctx.fillText(b.sub, 0, 42);
+      ctx.restore();
+
+      if (i < boxes.length - 1) {
+        ctx.fillStyle = '#888';
+        ctx.font = '700 34px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('×', bx + bw + gap/2, by + bh/2 + 8);
+      }
+    });
+
+    // Total Pill
+    const totalNum = Math.round(1096346 * calc);
+    const formatted = 'Rp ' + totalNum.toLocaleString('id-ID');
+    const pillP = easeOutBack(norm(t, 11.8, 12.6));
+    ctx.save();
+    ctx.translate(W/2, 745);
+    ctx.scale(pillP, pillP);
+    ctx.fillStyle = '#111';
+    roundRect(-340, -56, 680, 112, 56);
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.fillText('TOTAL ESTIMASI', -270, 5);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#C8E620';
+    ctx.font = '800 48px "Inter", sans-serif';
+    ctx.fillText(formatted, 275, 10);
+    ctx.restore();
+
+    drawHUD('04 / FORMULA', t, false);
+  }
+
+  // =====================================================
+  // SCENE 05: BENTO ECOSYSTEM (15.0s - 19.5s)
+  // =====================================================
+  else if (t < 19.5) {
+    drawCreamBg();
+    const enter = easeOutExpo(norm(t, 15.0, 15.8));
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#111';
+    const s1 = 'Semua kebutuhan teknis, ';
+    const s2 = 'satu Gemini.';
+    ctx.font = '800 66px "Inter", sans-serif';
+    const w1 = ctx.measureText(s1).width;
+    ctx.font = 'italic 400 70px "Instrument Serif", serif';
+    const w2 = ctx.measureText(s2).width;
+    const sx = W/2 - (w1 + w2)/2;
+    ctx.textAlign = 'left';
+    ctx.font = '800 66px "Inter", sans-serif';
+    ctx.fillText(s1, sx, 190);
+    ctx.font = 'italic 400 70px "Instrument Serif", serif';
+    ctx.fillText(s2, sx + w1, 190);
+
+    // Left Dark Card: Development Project
+    const leftP = easeOutExpo(norm(t, 15.2, 16.0));
+    ctx.save();
+    ctx.translate(220, 270 + (1 - leftP) * 40);
+    ctx.globalAlpha = leftP;
+    ctx.fillStyle = '#111318';
+    roundRect(0, 0, 690, 560, 28);
+    ctx.fill();
+
+    ctx.fillStyle = '#C8E620';
+    roundRect(42, 42, 44, 44, 12);
+    ctx.fill();
+    ctx.fillStyle = '#111';
+    ctx.font = '800 20px "JetBrains Mono", monospace';
+    ctx.fillText('</>', 47, 71);
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 38px "Inter", sans-serif';
+    ctx.fillText('Development Project', 42, 155);
+
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '400 22px "Inter", sans-serif';
+    ctx.fillText('Web, mobile, API & sistem terintegrasi.', 42, 200);
+
+    // Code block
+    ctx.fillStyle = '#1b1f29';
+    roundRect(42, 250, 606, 255, 16);
+    ctx.fill();
+
+    const codeLines = [
+      'export async function build(spec) {',
+      '  const arch = await gemini.architect(spec);',
+      '  const ui   = await gemini.craftUI(arch);',
+      '  return deploy({ arch, ui, tests: "100%" });',
+      '}'
+    ];
+    const charsVisible = Math.floor(norm(t, 15.8, 18.2) * 180);
+    let count = 0;
+    ctx.font = '500 18px "JetBrains Mono", monospace';
+    codeLines.forEach((line, idx) => {
+      const slice = line.slice(0, Math.max(0, charsVisible - count));
+      count += line.length;
+      ctx.fillStyle = idx === 0 || idx === 4 ? '#C8E620' : '#d1d5db';
+      ctx.fillText(slice, 68, 305 + idx * 38);
+    });
+    ctx.restore();
+
+    // Right Bento Grid
+    const bento = [
+      { x: 945, y: 270, w: 365, h: 265, title: 'Tugas Besar', sub: 'Java, Python, C++', tag: 'OOP & ALGORITMA', delay: 0.1 },
+      { x: 1335, y: 270, w: 365, h: 265, title: 'Laporan Magang', sub: 'Struktur rapi & siap cetak', tag: 'DOKUMENTASI', delay: 0.2 },
+      { x: 945, y: 565, w: 235, h: 265, title: 'Analisis Data', sub: 'Regresi & ML', tag: 'STATS', delay: 0.3 },
+      { x: 1205, y: 565, w: 245, h: 265, title: 'Tugas Mingguan', sub: '< 24 jam', tag: 'EXPRESS', delay: 0.4 },
+      { x: 1475, y: 565, w: 225, h: 265, title: 'Automation', sub: 'Bot & Scraper', tag: 'API', delay: 0.5 },
+    ];
+
+    bento.forEach(b => {
+      const bp = easeOutBack(norm(t, 15.2 + b.delay, 16.0 + b.delay));
+      ctx.save();
+      ctx.translate(b.x, b.y + (1 - bp) * 35);
+      ctx.globalAlpha = clamp(bp);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0,0,0,0.06)';
+      ctx.shadowBlur = 20;
+      roundRect(0, 0, b.w, b.h, 24);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#e5e7eb';
+      roundRect(26, 28, 125, 28, 14);
+      ctx.fill();
+      ctx.fillStyle = '#374151';
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(b.tag, 40, 46);
+
+      ctx.fillStyle = '#111';
+      ctx.font = '700 28px "Inter", sans-serif';
+      ctx.fillText(b.title, 26, 125);
+
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '500 19px "Inter", sans-serif';
+      ctx.fillText(b.sub, 26, 168);
+
+      // Mini visual indicator bar
+      ctx.fillStyle = '#C8E620';
+      roundRect(26, b.h - 46, (b.w - 52) * 0.78, 10, 5);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    drawHUD('05 / LAYANAN', t, false);
+  }
+
+  // =====================================================
+  // SCENE 06: STATS 353+ & RATING 4,9/5 (19.5s - 23.0s)
+  // =====================================================
+  else if (t < 23.0) {
+    if (t < 21.2) {
+      drawCreamBg();
+      const countP = easeOutExpo(norm(t, 19.5, 20.6));
+      const num = Math.round(353 * countP);
+      ctx.fillStyle = '#111';
+      ctx.font = '900 240px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${num}+`, W/2, H/2 - 20);
+
+      ctx.fillStyle = '#555';
+      ctx.font = '600 24px "JetBrains Mono", monospace';
+      ctx.fillText('PROYEK TEKNIS SELESAI', W/2, H/2 + 135);
+      drawHUD('06 / BUKTI', t, false);
     } else {
-      showToast('❌ Passcode Salah! Akses ditolak.');
-      passcodeInput.value = '';
-      passcodeInput.focus();
+      // Bright Lime Rating Card
+      const wipe = easeOutExpo(norm(t, 21.2, 21.6));
+      drawCreamBg();
+      ctx.fillStyle = '#C8E620';
+      const cw = 1280 * wipe, ch = 640 * wipe;
+      roundRect(W/2 - cw/2, H/2 - ch/2, cw, ch, 40);
+      ctx.fill();
+
+      const rp = easeOutExpo(norm(t, 21.3, 22.4));
+      const rating = (4.9 * rp).toFixed(1).replace('.', ',');
+      ctx.fillStyle = '#111';
+      ctx.font = '900 210px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${rating}/5`, W/2, H/2 - 35);
+
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText('RATING KEPUASAN KLIEN  ★★★★★', W/2, H/2 + 125);
+      drawHUD('06 / RATING', t, false);
     }
   }
 
-  passcodeSubmit.addEventListener('click', handlePasscodeSubmit);
+  // =====================================================
+  // SCENE 07: GEMINI STUDIO CTA (23.0s - 26.5s)
+  // =====================================================
+  else if (t < 26.5) {
+    drawCreamBg();
+    const enter = easeOutExpo(norm(t, 23.0, 24.0));
+    const badgeScale = easeOutBack(norm(t, 23.1, 23.8));
 
-  // Mengizinkan tombol 'Enter' untuk verifikasi langsung
-  passcodeInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      handlePasscodeSubmit();
-    }
-  });
+    // Badge
+    ctx.save();
+    ctx.translate(W/2, 315);
+    ctx.scale(badgeScale, badgeScale);
+    ctx.fillStyle = '#111';
+    ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.fill();
+    drawGeminiSparkle(0, 0, 44, '#C8E620', false);
+    ctx.restore();
 
-  // ── LAINNYA ──
-  shareBtn.addEventListener('click', () => {
-    if (navigator.share) {
-      navigator.share({ title: 'Obsidian Player', url: location.href });
-    } else {
-      showToast('🔗 Link disalin!');
-    }
-  });
-  bookmarkBtn.addEventListener('click', () => showToast('🔖 Tersimpan ke daftar'));
-  copyLinkBtn.addEventListener('click', () => {
-    navigator.clipboard?.writeText(location.href).catch(() => {});
-    showToast('🔗 Link disalin ke clipboard');
-  });
+    ctx.save();
+    ctx.globalAlpha = enter;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#111';
+    ctx.font = '800 96px "Inter", sans-serif';
+    ctx.fillText('Gemini Studio', W/2, 485);
 
-  // ── RIPPLE ──
-  function addRipple(e, el) {
-    const rect = el.getBoundingClientRect();
-    const r = document.createElement('span');
-    r.className = 'ripple';
-    const size = Math.max(rect.width, rect.height);
-    r.style.cssText = `width:${size}px;height:${size}px;left:${(e.clientX||rect.left+rect.width/2)-rect.left-size/2}px;top:${(e.clientY||rect.top+rect.height/2)-rect.top-size/2}px`;
-    el.appendChild(r);
-    setTimeout(() => r.remove(), 600);
+    ctx.fillStyle = '#4b5563';
+    ctx.font = '500 32px "Inter", sans-serif';
+    ctx.fillText('Bangun karya teknis, sebelum deadline mencekik.', W/2, 560);
+
+    // Pill button
+    const btnP = easeOutBack(norm(t, 23.8, 24.5));
+    ctx.translate(W/2, 690);
+    ctx.scale(btnP, btnP);
+    ctx.fillStyle = '#111';
+    roundRect(-210, -42, 420, 84, 42);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 28px "Inter", sans-serif';
+    ctx.fillText('Mulai dengan Gemini →', 0, 9);
+    ctx.restore();
+
+    drawHUD('07 / GEMINI STUDIO', t, false);
   }
+
+  // =====================================================
+  // SCENE 08: SPARKLE BURST -> GEMINI GRADIENT (26.5s - 30.5s)
+  // =====================================================
+  else if (t < 30.5) {
+    if (t < 28.1) {
+      ctx.fillStyle = '#07090e';
+      ctx.fillRect(0, 0, W, H);
+      const sp = norm(t, 26.5, 28.1);
+      const r = sp < 0.7 ? 150 * easeOutBack(sp / 0.7) : lerp(150, 1400, Math.pow((sp - 0.7)/0.3, 2));
+      ctx.save();
+      ctx.translate(W/2, H/2);
+      ctx.rotate(sp * Math.PI * 1.2);
+      const g = ctx.createLinearGradient(-r, -r, r, r);
+      g.addColorStop(0, '#38bdf8');
+      g.addColorStop(1, '#6366f1');
+      drawGeminiSparkle(0, 0, r, g, true);
+      ctx.restore();
+
+      if (sp > 0.78) {
+        ctx.fillStyle = `rgba(255,255,255,${(sp - 0.78) / 0.22})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      drawHUD('08 / IGNITION', t, true);
+    } else {
+      const gp = easeOutExpo(norm(t, 28.1, 29.0));
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#2563eb');
+      bg.addColorStop(0.55, '#4f46e5');
+      bg.addColorStop(1, '#7c3aed');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const letters = ['G', 'E', 'M', 'I', 'N', 'I'];
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 220px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      letters.forEach((ch, idx) => {
+        const lp = easeOutBack(norm(t, 28.1 + idx * 0.08, 28.7 + idx * 0.08));
+        const wave = Math.sin(t * 4 + idx * 0.7) * 14;
+        ctx.save();
+        ctx.translate(W/2 - 425 + idx * 170, H/2 + wave + (1 - lp) * 90);
+        ctx.scale(lp, lp);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      });
+
+      drawHUD('08 / GEMINI', t, true);
+    }
+  }
+
+  // =====================================================
+  // SCENE 09: SIX WAYS EASING RACE (30.5s - 35.0s)
+  // =====================================================
+  else if (t < 35.0) {
+    drawCreamBg();
+    ctx.fillStyle = '#111';
+    ctx.font = 'italic 400 66px "Instrument Serif", serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Six ways to get from A to B.', 140, 175);
+
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('EASING CURVE // DURATION 2.5S', W - 140, 175);
+
+    const curves = [
+      { name: 'linear', fn: easeLinear },
+      { name: 'ease-in-out', fn: easeInOutCubic },
+      { name: 'expo-out', fn: easeOutExpo },
+      { name: 'back-out', fn: easeOutBack },
+      { name: 'elastic', fn: easeOutElastic },
+      { name: 'bounce', fn: easeOutBounce },
+    ];
+
+    const raceT = norm(t, 31.2, 34.0);
+    const trackStart = 580, trackEnd = W - 170;
+
+    curves.forEach((c, idx) => {
+      const y = 300 + idx * 112;
+
+      // Label
+      ctx.fillStyle = '#222';
+      ctx.font = '600 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(c.name, 140, y);
+
+      // Mini curve box
+      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let s = 0; s <= 20; s++) {
+        const st = s / 20;
+        const cx = 420 + st * 70;
+        const cy = y + 20 - c.fn(st) * 40;
+        if (s === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+
+      // Track line
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(trackStart, y); ctx.lineTo(trackEnd, y); ctx.stroke();
+
+      // Racing blue dot
+      const prog = c.fn(raceT);
+      const dx = lerp(trackStart, trackEnd, prog);
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.arc(dx, y, 22, 0, Math.PI * 2); ctx.fill();
+    });
+
+    drawHUD('09 / EASING', t, false);
+  }
+
+  // =====================================================
+  // SCENE 10: ROYAL BLUE STAR CONSTELLATION (35.0s - 38.5s)
+  // =====================================================
+  else if (t < 38.5) {
+    ctx.fillStyle = '#1E3BFF';
+    ctx.fillRect(0, 0, W, H);
+    const p = norm(t, 35.0, 38.5);
+    const morph = easeInOutCubic(norm(t, 36.0, 37.3));
+
+    const cx = W/2, cy = H/2;
+
+    // 12 Orbiting Dots
+    const pts = [];
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + p * 1.4;
+      const rx = cx + Math.cos(ang) * 320;
+      const ry = cy + Math.sin(ang) * 320;
+      pts.push({ x: rx, y: ry });
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(rx, ry, 10, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Pink constellation web
+    if (morph > 0.05) {
+      ctx.strokeStyle = `rgba(244, 114, 182, ${morph * 0.65})`;
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 12; i++) {
+        const a = pts[i], b = pts[(i + 5) % 12];
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+
+    // Center Circle morphing to 5-point Star
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(morph * 0.35);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    const spikes = 5, outerR = 175, innerR = lerp(175, 72, morph);
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const a = (i * Math.PI) / spikes - Math.PI / 2;
+      if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    drawHUD('10 / CONSTELLATION', t, true);
+  }
+
+  // =====================================================
+  // SCENE 11: METABALL / GEOMETRIC WAVE (38.5s - 41.5s)
+  // =====================================================
+  else if (t < 41.5) {
+    ctx.fillStyle = '#050507';
+    ctx.fillRect(0, 0, W, H);
+    const p = norm(t, 38.5, 41.5);
+    const waveX = lerp(W + 300, -300, easeInOutCubic(p));
+
+    const cols = 11, rows = 6;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = 160 + c * 160 + (r % 2) * 60;
+        const y = 140 + r * 160;
+        const dist = Math.abs(x - waveX);
+        const blueFactor = clamp(1 - dist / 450);
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(t * 2 + c * 0.4 + r * 0.4) * 0.35 + blueFactor * 0.5);
+        ctx.strokeStyle = blueFactor > 0.15
+          ? `rgb(${Math.round(lerp(255, 59, blueFactor))}, ${Math.round(lerp(255, 130, blueFactor))}, 255)`
+          : '#ffffff';
+        ctx.lineWidth = 10;
+
+        ctx.beginPath();
+        const sz = 46 + blueFactor * 10;
+        ctx.moveTo(0, -sz);
+        ctx.quadraticCurveTo(sz*0.4, -sz*0.4, sz, 0);
+        ctx.quadraticCurveTo(sz*0.4, sz*0.4, 0, sz);
+        ctx.quadraticCurveTo(-sz*0.4, sz*0.4, -sz, 0);
+        ctx.quadraticCurveTo(-sz*0.4, -sz*0.4, 0, -sz);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    drawHUD('11 / PATTERN', t, true);
+  }
+
+  // =====================================================
+  // SCENE 12: 3D PARTICLE TORUS -> GEMINI CONVERGENCE (41.5s - 45.0s)
+  // =====================================================
+  else if (t < 45.0) {
+    ctx.fillStyle = '#050608';
+    ctx.fillRect(0, 0, W, H);
+    const morph = easeInOutCubic(norm(t, 42.6, 44.2));
+    const rotY = t * 1.4, rotX = 0.65;
+
+    PARTICLES.forEach(pt => {
+      const R1 = 210, R2 = 85;
+      const x3 = (R1 + R2 * Math.cos(pt.u)) * Math.cos(pt.v);
+      const y3 = (R1 + R2 * Math.cos(pt.u)) * Math.sin(pt.v);
+      const z3 = R2 * Math.sin(pt.u);
+
+      // Rotate Y
+      const rx = x3 * Math.cos(rotY) - z3 * Math.sin(rotY);
+      const rz = x3 * Math.sin(rotY) + z3 * Math.cos(rotY);
+      // Rotate X
+      const ry = y3 * Math.cos(rotX) - rz * Math.sin(rotX);
+
+      const px = lerp(W/2 + rx, W/2 + pt.sx, morph);
+      const py = lerp(H/2 + ry, H/2 + pt.sy, morph);
+
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (morph > 0.4) {
+      ctx.globalAlpha = (morph - 0.4) / 0.6;
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.font = '600 18px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('400 PARTICLES // GEMINI CONVERGENCE', W/2, H - 140);
+      ctx.globalAlpha = 1;
+    }
+
+    drawHUD('12 / PARTICLES', t, true);
+  }
+
+  // =====================================================
+  // SCENE 13: EASE -> LINEAR. (45.0s - 47.5s)
+  // =====================================================
+  else if (t < 47.5) {
+    if (t < 46.25) {
+      drawCreamBg();
+      const ep = easeOutExpo(norm(t, 45.0, 45.7));
+      ctx.save();
+      ctx.translate(W/2, H/2);
+      ctx.scale(0.85 + ep * 0.2, 0.85 + ep * 0.2);
+      ctx.fillStyle = '#1E3BFF';
+      ctx.font = '900 340px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('EASE', 0, 15);
+      ctx.restore();
+      drawHUD('13 / KINETIC', t, false);
+    } else {
+      ctx.fillStyle = '#07080b';
+      ctx.fillRect(0, 0, W, H);
+      const lp = easeOutExpo(norm(t, 46.25, 46.85));
+
+      // Diagonal tracking line
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(260, H - 180); ctx.lineTo(W - 260, 180); ctx.stroke();
+
+      ctx.save();
+      ctx.translate(W/2, H/2);
+      ctx.scale(0.9 + lp * 0.1, 0.9 + lp * 0.1);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 245px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('LINEAR', -35, 10);
+
+      // Electric blue period dot
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.arc(435, 80, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      drawHUD('13 / LINEAR', t, true);
+    }
+  }
+
+  // =====================================================
+  // SCENE 14: OUTRO END CARD (47.5s - 50.0s)
+  // =====================================================
+  else {
+    const enter = easeOutExpo(norm(t, 47.5, 48.6));
+    const bg = ctx.createRadialGradient(W/2, H/2, 100, W/2, H/2, 1200);
+    bg.addColorStop(0, '#111c44');
+    bg.addColorStop(1, '#04060d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Twinkling stars
+    STARS.forEach(s => {
+      const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3 + s.phase));
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Subtle orbit ring
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(W/2, H/2, 340, 0, Math.PI * 2); ctx.stroke();
+
+    // Gemini Sparkle + Wordmark
+    ctx.save();
+    ctx.globalAlpha = enter;
+    ctx.translate(W/2, H/2 - 20);
+    const sg = ctx.createLinearGradient(-440, -100, -260, 100);
+    sg.addColorStop(0, '#38bdf8');
+    sg.addColorStop(0.5, '#6366f1');
+    sg.addColorStop(1, '#facc15');
+    drawGeminiSparkle(-350, -10, 95, sg, true);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 175px "Inter", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('GEMINI', -200, -22);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'italic 400 72px "Instrument Serif", serif';
+    ctx.fillText('motion designer', -190, 95);
+    ctx.restore();
+
+    // Footer bar
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.font = '600 16px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('HANDCRAFTED CODE  //  60 FPS  //  EVERY FRAME WRITTEN IN CODE  //  GEMINI MOTION', W/2, H - 115);
+
+    drawHUD('14 / OUTRO', t, true);
+  }
+}
+
+function loop(now) {
+  const dt = (now - lastFrameTs) / 1000;
+  lastFrameTs = now;
+
+  if (isPlaying) {
+    currentTime += dt;
+    if (currentTime >= DURATION) {
+      if (isRecording) {
+        currentTime = DURATION;
+        render(currentTime);
+        stopRecording();
+      } else {
+        currentTime = 0;
+      }
+    }
+  }
+
+  render(currentTime);
+  scrubber.value = currentTime.toFixed(2);
+  timeLabel.textContent = `${currentTime.toFixed(2).padStart(5, '0')}s / 50.00s`;
+  requestAnimationFrame(loop);
+}
+
+// Controls
+playBtn.onclick = () => {
+  isPlaying = !isPlaying;
+};
+restartBtn.onclick = () => {
+  currentTime = 0;
+  isPlaying = true;
+};
+scrubber.oninput = (e) => {
+  currentTime = parseFloat(e.target.value);
+  isPlaying = false;
+  render(currentTime);
+};
+
+// Video Export via MediaRecorder
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+  }
+  isRecording = false;
+  isPlaying = false;
+  recordBtn.disabled = false;
+  playBtn.disabled = false;
+  restartBtn.disabled = false;
+  scrubber.disabled = false;
+}
+
+recordBtn.onclick = () => {
+  if (isRecording) return;
+  const stream = canvas.captureStream(60);
+  const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+    ? 'video/webm;codecs=vp9'
+    : 'video/webm';
+
+  const chunks = [];
+  mediaRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12000000 });
+  mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  mediaRecorder.onstop = () => {
+    const blob = new Blob(chunks, { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'gemini-motion-50s.webm';
+    a.click();
+    statusText.textContent = 'Selesai! File video gemini-motion-50s.webm berhasil diunduh.';
+  };
+
+  isRecording = true;
+  currentTime = 0;
+  isPlaying = true;
+  recordBtn.disabled = true;
+  playBtn.disabled = true;
+  restartBtn.disabled = true;
+  scrubber.disabled = true;
+  statusText.textContent = 'Sedang merekam 50 detik secara real-time... Mohon tunggu hingga selesai.';
+  mediaRecorder.start();
+};
+
+document.fonts.ready.then(() => {
+  lastFrameTs = performance.now();
+  requestAnimationFrame(loop);
+});
 </script>
 </body>
-</html>
-
-```
+  </html>

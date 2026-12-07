@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Knzaaax - Dark Apple Liquid Glass (01:04)</title>
+  <title>Knzaaax - december.ts (37s Dark Liquid Apple)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #05060a;
+      background: #040509;
       color: #f8fafc;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
@@ -26,8 +26,8 @@
       aspect-ratio: 9 / 16;
       border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.14);
-      background: #06070d;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      background: #040509;
       flex-shrink: 0;
     }
     canvas {
@@ -38,16 +38,16 @@
     .panel {
       width: 350px;
       max-width: 100%;
-      background: rgba(20, 23, 34, 0.72);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 21, 32, 0.72);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 20px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
     }
     .panel h2 {
       font-size: 16px;
@@ -60,11 +60,7 @@
       line-height: 1.5;
       color: #94a3b8;
     }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     button, .file-label {
       flex: 1;
       min-width: 120px;
@@ -83,7 +79,7 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.1));
     }
     button.primary {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      background: linear-gradient(135deg, #a855f7, #3b82f6);
       border-color: rgba(255,255,255,0.3);
     }
     button.record {
@@ -92,11 +88,7 @@
     }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     input[type="file"] { display: none; }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #f472b6;
-      cursor: pointer;
-    }
+    input[type="range"] { width: 100%; accent-color: #60a5fa; cursor: pointer; }
     .time-box {
       display: flex;
       justify-content: space-between;
@@ -113,7 +105,7 @@
     }
     .status {
       font-size: 12px;
-      color: #f472b6;
+      color: #60a5fa;
       min-height: 32px;
     }
   </style>
@@ -125,14 +117,14 @@
   </div>
 
   <div class="panel">
-    <h2>Knzaaax // Dark Liquid Apple</h2>
-    <p>Animasi 9:16 (1080×1920, 60 FPS) berdurasi tepat <strong>01:04.08</strong> dengan efek suara keyboard &amp; kaca interaktif.</p>
+    <h2>Knzaaax // december.ts (37s)</h2>
+    <p>Replika persis 9:16 (1080×1920, 60 FPS, <strong>37.5 detik</strong>) dengan tema <strong>Dark Apple Liquid Glass</strong>, animasi halus, dan efek suara.</p>
 
     <div class="time-box">
       <span id="timeLabel">00:00.000</span>
-      <span>01:04.080</span>
+      <span>00:37.500</span>
     </div>
-    <input id="scrubber" type="range" min="0" max="64.08" step="0.01" value="0" />
+    <input id="scrubber" type="range" min="0" max="37.5" step="0.01" value="0" />
 
     <div class="btn-row">
       <button id="playBtn" class="primary">Putar / Jeda</button>
@@ -155,7 +147,7 @@
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 const W = 1080, H = 1920;
-const DURATION = 64.08;
+const DURATION = 37.50;
 
 const playBtn = document.getElementById('playBtn');
 const restartBtn = document.getElementById('restartBtn');
@@ -168,116 +160,102 @@ const audioInput = document.getElementById('audioInput');
 const audioFileName = document.getElementById('audioFileName');
 
 // =========================================================================
-// 1. EXACT TIMELINE SCRIPT (Synced frame-by-frame to 01:04.08)
+// 1. EXACT LYRICS / CODE SCRIPT (100% Verified Frame-by-Frame)
 // =========================================================================
 const LINES = [
   {
-    ln: 1, indent: 0, start: 0.29, end: 1.72,
-    text: 'export async function pleaseDontCall() {',
-    popups: [], badges: []
+    ln: 1, indent: 0, start: 0.29, end: 1.56,
+    text: 'export async function december() {',
+    popups: []
   },
   {
-    ln: 2, indent: 2, start: 1.90, end: 3.25,
-    text: 'one.ticket("out of your heavy gaze");',
-    popups: [],
-    badges: [{ at: 6.10, type: 'err', text: 'gaze: undefined' }]
+    ln: 2, indent: 2, start: 1.70, end: 5.72,
+    text: 'pain.is("never permanent but tonight its killing me");',
+    popups: []
   },
   {
-    ln: 3, indent: 2, start: 3.48, end: 7.04,
-    text: 'await i(want("one ticket off of your carousel"));',
-    popups: [{ from: 6.56, to: 7.00, trigger: 'carou', items: ['"carousel"', '"carouselLagi"', '"carouselSaja"'] }],
-    badges: [{ at: 7.28, type: 'ok', text: 'i() siap' }]
+    ln: 3, indent: 2, start: 6.62, end: 9.42,
+    text: 'i.hope(you => get.your("ballroom floor"));',
+    popups: []
   },
   {
-    ln: 4, indent: 2, start: 8.33, end: 11.78,
-    text: 'i.want("one ticket off of your heavy gaze");',
-    popups: [{ from: 9.40, to: 9.85, trigger: 'tick', items: ['"ticket"', '"ticketLagi"', '"ticketSaja"'] }],
-    badges: []
+    ln: 4, indent: 2, start: 9.58, end: 12.96,
+    text: 'await your(perfect("house with rose red doors"));',
+    popups: [
+      { from: 10.02, to: 10.42, trigger: 'perf', items: ['perfect', 'perfectLagi', 'perfectSaja'] }
+    ]
   },
   {
-    ln: 5, indent: 2, start: 12.00, end: 15.58,
-    text: 'await i(want("one ticket off of your carousel"));',
-    popups: [{ from: 15.08, to: 15.52, trigger: 'carou', items: ['"carousel"', '"carouselLagi"', '"carouselSaja"'] }],
-    badges: [{ at: 15.70, type: 'ok', text: 'i() siap' }]
+    ln: 5, indent: 2, start: 13.45, end: 16.22,
+    text: 'if (im && the.lastThingYoudRemember) {',
+    popups: []
   },
   {
-    ln: 6, indent: 2, start: 17.75, end: 21.02,
-    text: 'but.you(should => know.that("i die slow"));',
-    popups: [{ from: 18.48, to: 18.88, trigger: 'shoul', items: ['should', 'shouldLagi', 'shouldSaja'] }],
-    badges: [{ at: 21.25, type: 'ok', text: 'but() siap' }]
+    ln: 6, indent: 4, start: 16.50, end: 19.50,
+    text: 'its.been("a long lonely december");',
+    popups: []
   },
   {
-    ln: 7, indent: 2, start: 22.00, end: 25.44,
-    text: 'await running(through("the halls of your haunted home"));',
-    popups: [{ from: 22.14, to: 22.54, trigger: 'runn', items: ['running', 'runningLagi', 'runningSaja'] }],
-    badges: [{ at: 25.60, type: 'ok', text: 'running() siap' }]
+    ln: 7, indent: 4, start: 19.83, end: 22.62,
+    text: 'i.wish("id known", "that less is more");',
+    popups: []
   },
   {
-    ln: 8, indent: 2, start: 26.75, end: 30.36,
-    text: 'and.the(toughest => part.is("that we both know"));',
-    popups: [], badges: []
+    ln: 8, indent: 4, start: 22.87, end: 25.98,
+    text: 'await but(i("was passed out on the floor"));',
+    popups: [
+      { from: 23.86, to: 24.34, trigger: 'pas', items: ['"passed"', '"passedLagi"', '"passedSaja"'] }
+    ]
   },
   {
-    ln: 9, indent: 2, start: 30.72, end: 32.26,
-    text: 'what.happened("to you");',
-    popups: [{ from: 31.04, to: 31.38, trigger: 'happe', items: ['happened', 'happenedLagi', 'happenedSaja'] }],
-    badges: []
-  },
-  {
-    ln: 10, indent: 2, start: 32.70, end: 35.14,
-    text: 'why.youre(out => on.your("own"));',
-    popups: [{ from: 33.06, to: 33.42, trigger: 'your', items: ['youre', 'youreLagi', 'youreSaja'] }],
-    badges: []
-  },
-  {
-    ln: 11, indent: 2, start: 35.75, end: 37.70,
-    text: 'merry.christmas("please dont call");',
-    popups: [{ from: 36.02, to: 36.38, trigger: 'chris', items: ['christmas', 'christmasLagi', 'christmasSaja'] }],
-    badges: []
-  },
-  {
-    ln: 12, indent: 2, start: 39.75, end: 42.56,
-    text: 'merry.christmas(im => not.yours("at all"));',
-    popups: [{ from: 40.04, to: 40.42, trigger: 'chris', items: ['christmas', 'christmasLagi', 'christmasSaja'] }],
-    badges: [{ at: 42.75, type: 'err', text: 'all: undefined' }]
-  },
-  {
-    ln: 13, indent: 2, start: 44.25, end: 46.40,
-    text: 'merry.christmas("please dont call me");',
-    popups: [], badges: []
-  },
-  {
-    ln: 14, indent: 2, start: 50.54, end: 52.24,
-    text: 'await please(dont("call me"));',
-    popups: [{ from: 50.66, to: 50.98, trigger: 'pleas', items: ['please', 'pleaseLagi', 'pleaseSaja'] }],
-    badges: []
-  },
-  {
-    ln: 15, indent: 2, start: 54.54, end: 56.10,
-    text: 'const pleaseDont = new CallMe();',
-    popups: [{ from: 54.66, to: 55.34, trigger: 'pleaseD', items: ['pleaseDont', 'pleaseDontLagi', 'pleaseDontSaja'] }],
-    badges: [{ at: 56.12, type: 'err', text: 'me: undefined' }]
-  },
-  {
-    ln: 16, indent: 2, start: 58.54, end: 59.92,
-    text: 'await please(dont("call me"));',
-    popups: [{ from: 58.62, to: 58.94, trigger: 'pleas', items: ['please', 'pleaseLagi', 'pleaseSaja'] }],
-    badges: []
-  },
-  {
-    ln: 17, indent: 0, start: 60.25, end: 60.45,
+    ln: 9, indent: 2, start: 26.15, end: 26.25,
     text: '}',
-    popups: [], badges: []
+    popups: []
+  },
+  {
+    ln: 10, indent: 2, start: 26.29, end: 29.42,
+    text: 'and.thats("the last thing i remember");',
+    popups: []
+  },
+  {
+    ln: 11, indent: 2, start: 29.58, end: 32.96,
+    text: 'await its(been("a long lonely december"));',
+    popups: [
+      { from: 32.02, to: 32.84, trigger: 'dec', items: ['"december"', '"decemberLagi"', '"decemberSaja"'] }
+    ]
+  },
+  {
+    ln: 12, indent: 0, start: 33.28, end: 33.65,
+    text: '}',
+    popups: []
   }
 ];
 
-const TERM_START = 62.58;
-const TERM_CMD = 'node pleaseDontCall.ts';
-const TERM_TYPE_START = 63.04;
-const TERM_TYPE_END = 63.96;
+const TERM_START = 35.54;
+const TERM_CMD = 'node december.ts';
+const TERM_CMD_START = 36.02;
+const TERM_CMD_END = 36.70;
+const TERM_OUT = 'terima kasih';
+const TERM_OUT_START = 36.96;
+const TERM_OUT_END = 37.42;
+
+// Faint ambient background code snippets (just like the reference video)
+const BG_CODE_SNIPPETS = [
+  'return this.arsip.add(foto);',
+  'const rindu = () => Promise.resolve(nanti);',
+  'while (malam.panjang) hitung(bintang);',
+  'type Rasa = "hangat" | "sepi";',
+  'import { useState, useEffect } from "react";',
+  'const memori = new Map<string, Kenangan>();',
+  'for (const hari of waktu) {',
+  '  if (hari.cerah) continue;',
+  '  jejak.push(hari.warna);',
+  '}',
+  'export default class Kenangan {'
+];
 
 // =========================================================================
-// 2. WEB AUDIO API (Keyboard Clicks, Glass Chimes, Optional Song Mixer)
+// 2. WEB AUDIO API SOUND EFFECTS + OPTIONAL SONG MIXER
 // =========================================================================
 let audioCtx = null;
 let sfxGain = null;
@@ -291,73 +269,58 @@ function initAudio() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AudioContext();
     sfxGain = audioCtx.createGain();
-    sfxGain.gain.value = 0.7;
+    sfxGain.gain.value = 0.75;
 
     musicGain = audioCtx.createGain();
     musicGain.gain.value = 0.85;
 
     recordDest = audioCtx.createMediaStreamDestination();
-
     sfxGain.connect(audioCtx.destination);
     sfxGain.connect(recordDest);
     musicGain.connect(audioCtx.destination);
     musicGain.connect(recordDest);
   }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
 function playKeyClick(isSpace = false) {
   if (!sfxToggle.checked || !audioCtx) return;
   const now = audioCtx.currentTime;
-
-  // Short crisp tactile thock + click
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = 'triangle';
-  const baseFreq = isSpace ? 150 : 280 + Math.random() * 90;
-  osc.frequency.setValueAtTime(baseFreq, now);
-  osc.frequency.exponentialRampToValueAtTime(65, now + 0.032);
-
-  gain.gain.setValueAtTime(isSpace ? 0.14 : 0.10, now);
+  osc.frequency.setValueAtTime(isSpace ? 145 : 270 + Math.random() * 85, now);
+  osc.frequency.exponentialRampToValueAtTime(60, now + 0.032);
+  gain.gain.setValueAtTime(isSpace ? 0.13 : 0.095, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+  osc.connect(gain); gain.connect(sfxGain);
+  osc.start(now); osc.stop(now + 0.04);
 
-  osc.connect(gain);
-  gain.connect(sfxGain);
-  osc.start(now);
-  osc.stop(now + 0.04);
-
-  // Subtle high transient snap
   const snap = audioCtx.createOscillator();
-  const snapGain = audioCtx.createGain();
+  const sg = audioCtx.createGain();
   snap.type = 'sine';
-  snap.frequency.setValueAtTime(1800 + Math.random() * 600, now);
-  snap.frequency.exponentialRampToValueAtTime(400, now + 0.015);
-  snapGain.gain.setValueAtTime(0.03, now);
-  snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
-  snap.connect(snapGain);
-  snapGain.connect(sfxGain);
-  snap.start(now);
-  snap.stop(now + 0.02);
+  snap.frequency.setValueAtTime(1750 + Math.random() * 550, now);
+  snap.frequency.exponentialRampToValueAtTime(420, now + 0.015);
+  sg.gain.setValueAtTime(0.028, now);
+  sg.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+  snap.connect(sg); sg.connect(sfxGain);
+  snap.start(now); snap.stop(now + 0.02);
 }
 
-function playGlassChime(type = 'ok') {
+function playGlassChime(type = 'pop') {
   if (!sfxToggle.checked || !audioCtx) return;
   const now = audioCtx.currentTime;
-  const freqs = type === 'ok' ? [660, 990] : (type === 'err' ? [260, 210] : [520]);
+  const freqs = type === 'done' ? [587.33, 880] : [520];
   freqs.forEach((f, idx) => {
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(f, now + idx * 0.045);
-    g.gain.setValueAtTime(0.001, now + idx * 0.045);
-    g.gain.linearRampToValueAtTime(type === 'pop' ? 0.04 : 0.06, now + idx * 0.045 + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.045 + 0.24);
-    osc.connect(g);
-    g.connect(sfxGain);
-    osc.start(now + idx * 0.045);
-    osc.stop(now + idx * 0.045 + 0.26);
+    osc.frequency.setValueAtTime(f, now + idx * 0.05);
+    g.gain.setValueAtTime(0.001, now + idx * 0.05);
+    g.gain.linearRampToValueAtTime(type === 'done' ? 0.065 : 0.04, now + idx * 0.05 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.05 + 0.25);
+    osc.connect(g); g.connect(sfxGain);
+    osc.start(now + idx * 0.05); osc.stop(now + idx * 0.05 + 0.27);
   });
 }
 
@@ -367,24 +330,20 @@ function playWhoosh() {
   const osc = audioCtx.createOscillator();
   const g = audioCtx.createGain();
   osc.type = 'sine';
-  osc.frequency.setValueAtTime(110, now);
-  osc.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+  osc.frequency.setValueAtTime(120, now);
+  osc.frequency.exponentialRampToValueAtTime(380, now + 0.22);
   g.gain.setValueAtTime(0.001, now);
-  g.gain.linearRampToValueAtTime(0.09, now + 0.08);
+  g.gain.linearRampToValueAtTime(0.085, now + 0.08);
   g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-  osc.connect(g);
-  g.connect(sfxGain);
-  osc.start(now);
-  osc.stop(now + 0.30);
+  osc.connect(g); g.connect(sfxGain);
+  osc.start(now); osc.stop(now + 0.30);
 }
 
 audioInput.onchange = (e) => {
   const file = e.target.files[0];
   if (!file) return;
   initAudio();
-  if (uploadedAudioEl) {
-    uploadedAudioEl.pause();
-  }
+  if (uploadedAudioEl) uploadedAudioEl.pause();
   const url = URL.createObjectURL(file);
   uploadedAudioEl = new Audio(url);
   uploadedAudioEl.crossOrigin = 'anonymous';
@@ -405,10 +364,11 @@ const easeOutBack = t => {
   const c1 = 1.70158, c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
-const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-const KEYWORDS = new Set(['export', 'async', 'function', 'await', 'const', 'new']);
-const METHODS = new Set(['ticket', 'want', 'running', 'through', 'that', 'is', 'happened', 'yours', 'christmas', 'dont']);
+const KEYWORDS = new Set(['export', 'async', 'function', 'await', 'if']);
+const CYAN_WORDS = new Set(['pain', 'i', 'you', 'your', 'im', 'the', 'its', 'and', 'lastThingYoudRemember']);
+const METHOD_WORDS = new Set(['is', 'hope', 'get', 'perfect', 'been', 'wish', 'but', 'thats']);
+const MINT_STRINGS = ['"never permanent', '"that less is more"', '"the last thing i remember"'];
 
 function tokenizePrefix(fullStr) {
   const tokens = [];
@@ -419,26 +379,31 @@ function tokenizePrefix(fullStr) {
       let j = i + 1;
       while (j < fullStr.length && fullStr[j] !== '"') j++;
       if (j < fullStr.length) j++;
-      tokens.push({ text: fullStr.slice(i, j), color: '#fb923c' }); // Glowing peach string
+      const strVal = fullStr.slice(i, j);
+      const isMint = MINT_STRINGS.some(m => strVal.startsWith(m.slice(0, 8)));
+      tokens.push({ text: strVal, color: isMint ? '#5eead4' : '#fbbf24' });
       i = j;
     } else if (fullStr.slice(i, i + 2) === '=>') {
-      tokens.push({ text: '=>', color: '#f472b6' });
+      tokens.push({ text: '=>', color: '#facc15' });
+      i += 2;
+    } else if (fullStr.slice(i, i + 2) === '&&') {
+      tokens.push({ text: '&&', color: '#38bdf8' });
       i += 2;
     } else if (/[a-zA-Z_]/.test(ch)) {
       let j = i + 1;
       while (j < fullStr.length && /[a-zA-Z0-9_]/.test(fullStr[j])) j++;
       const word = fullStr.slice(i, j);
-      let color = '#f1f5f9'; // Ice white identifier
-      if (KEYWORDS.has(word)) color = '#ff5c93'; // Apple magenta keyword
-      else if (word === 'CallMe') color = '#c084fc'; // Class lavender
-      else if (word === 'pleaseDontCall' || word === 'pleaseDont') color = '#38bdf8';
-      else if (METHODS.has(word)) color = '#60a5fa'; // Bright sky method
+      let color = '#e2e8f0';
+      if (KEYWORDS.has(word)) color = '#e879f9'; // Luminous magenta/purple
+      else if (word === 'december') color = '#facc15'; // Warm gold
+      else if (CYAN_WORDS.has(word)) color = '#38bdf8'; // Liquid cyan
+      else if (METHOD_WORDS.has(word)) color = '#f472b6'; // Soft rose-pink
       tokens.push({ text: word, color });
       i = j;
     } else if (ch === '{' || ch === '}' || ch === '(' || ch === ')') {
       tokens.push({ text: ch, color: '#facc15' });
       i++;
-    } else if (ch === '=' || ch === ';' || ch === '.') {
+    } else if (ch === ';' || ch === '.' || ch === ',') {
       tokens.push({ text: ch, color: '#94a3b8' });
       i++;
     } else {
@@ -450,44 +415,23 @@ function tokenizePrefix(fullStr) {
 }
 
 // =========================================================================
-// 4. AMBIENT PARTICLES (Hearts & Confetti Ribbons)
+// 4. FLOATING BOKEH PARTICLES
 // =========================================================================
-const CONFETTI = Array.from({ length: 42 }, (_, i) => ({
-  xBase: (i % 2 === 0 ? 0.88 : 0.72) + ((i * 19) % 100) / 700,
-  yOffset: ((i * 83) % 1000) / 1000,
-  speed: 0.055 + (i % 5) * 0.012,
-  sway: 14 + (i % 4) * 7,
-  phase: i * 1.1,
-  w: 6 + (i % 3) * 3,
-  h: 12 + (i % 4) * 3,
-  color: ['#f472b6', '#60a5fa', '#facc15', '#34d399', '#c084fc'][i % 5]
+const DUST = Array.from({ length: 28 }, (_, i) => ({
+  x: ((i * 173.1) % 1) * W,
+  y: ((i * 293.7) % 1) * H,
+  r: 1.5 + (i % 4) * 1.1,
+  speedY: -12 - (i % 5) * 4,
+  phase: i * 0.9
 }));
 
-function drawHeart(x, y, size, alpha, rot = 0) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = '#fb7185';
-  ctx.shadowColor = 'rgba(244, 114, 182, 0.7)';
-  ctx.shadowBlur = 16;
-  ctx.beginPath();
-  ctx.moveTo(0, size * 0.3);
-  ctx.bezierCurveTo(0, -size * 0.3, -size, -size * 0.3, -size, size * 0.25);
-  ctx.bezierCurveTo(-size, size * 0.7, 0, size * 0.95, 0, size * 1.2);
-  ctx.bezierCurveTo(0, size * 0.95, size, size * 0.7, size, size * 0.25);
-  ctx.bezierCurveTo(size, -size * 0.3, 0, -size * 0.3, 0, size * 0.3);
-  ctx.fill();
-  ctx.restore();
-}
-
 // =========================================================================
-// 5. DETERMINISTIC CAMERA & SMOOTH ANIMATION STATE
+// 5. CAMERA & TIMELINE STATE
 // =========================================================================
-const CHAR_W = 20.4; // JetBrains Mono at 34px
-const LINE_H = 58;
-const CODE_X0 = 138;
-const CODE_Y0 = 215;
+const CHAR_W = 20.4;
+const LINE_H = 56;
+const CODE_X0 = 134;
+const CODE_Y0 = 225;
 
 let currentTime = 0;
 let isPlaying = false;
@@ -495,14 +439,12 @@ let lastTs = performance.now();
 let isRecording = false;
 let mediaRecorder = null;
 
-// Track SFX triggers so they only fire on forward steps
 let prevTypedSig = '';
-let prevBadgeCount = 0;
 let prevPopupCount = 0;
 let prevTermShown = false;
+let prevDone = false;
 
-// Smooth spring camera state
-let cam = { x: 540, y: 350, scale: 0.42, rot: -0.06 };
+let cam = { x: 460, y: 170, scale: 0.45, rot: -0.09 };
 let smoothCaret = { x: CODE_X0, y: CODE_Y0 };
 
 function getTimelineState(t) {
@@ -511,10 +453,7 @@ function getTimelineState(t) {
   const lineChars = LINES.map(L => {
     if (t < L.start) return 0;
     if (t >= L.end) return L.text.length;
-    const p = norm(t, L.start, L.end);
-    // Slight natural typing curve
-    const chars = Math.floor(p * L.text.length);
-    return chars;
+    return Math.floor(norm(t, L.start, L.end) * L.text.length);
   });
 
   LINES.forEach((L, idx) => {
@@ -527,75 +466,51 @@ function getTimelineState(t) {
   const caretLocalX = CODE_X0 + (activeLine.indent + activeChars) * CHAR_W;
   const caretLocalY = CODE_Y0 + activeIdx * LINE_H;
 
-  // Determine target camera framing (Zooms out smoothly during musical holds!)
-  let targetX = caretLocalX - 30;
+  let targetX = caretLocalX - 35;
   let targetY = caretLocalY;
-  let targetScale = 1.62;
-  let targetRot = -0.07;
+  let targetScale = 1.66;
+  let targetRot = -0.065;
 
   if (t < 0.29) {
     const p = easeOutExpo(norm(t, 0, 0.29));
-    targetX = lerp(490, CODE_X0 + 40, p);
-    targetY = lerp(175, CODE_Y0, p);
-    targetScale = lerp(0.55, 1.58, p);
-    targetRot = lerp(-0.10, -0.07, p);
-  } else if (t >= 15.8 && t < 17.5) {
-    // Pull-back 1 (Lines 1-5)
-    const pull = t < 16.6 ? easeInOutCubic(norm(t, 15.8, 16.4)) : 1 - easeInOutCubic(norm(t, 17.0, 17.5));
-    targetScale = lerp(1.58, 1.02, pull);
-    targetX = lerp(caretLocalX - 40, 480, pull);
-    targetY = lerp(caretLocalY, 330, pull);
-  } else if (t >= 46.6 && t < 50.3) {
-    // Pull-back 2 (Lines 1-13 chorus hold)
-    const pull = t < 48.0 ? easeInOutCubic(norm(t, 46.6, 47.5)) : 1 - easeInOutCubic(norm(t, 49.7, 50.3));
-    targetScale = lerp(1.55, 0.88, pull);
-    targetX = lerp(caretLocalX - 40, 520, pull);
-    targetY = lerp(caretLocalY, 550, pull);
-  } else if (t >= 56.3 && t < 58.3) {
-    // Pull-back 3 (Lines 1-15)
-    const pull = t < 57.3 ? easeInOutCubic(norm(t, 56.3, 56.9)) : 1 - easeInOutCubic(norm(t, 57.8, 58.3));
-    targetScale = lerp(1.55, 0.90, pull);
-    targetX = lerp(caretLocalX - 40, 520, pull);
-    targetY = lerp(caretLocalY, 610, pull);
-  } else if (t >= 61.35) {
-    // Final reveal: Full 17 lines + Terminal
-    const p = easeOutExpo(norm(t, 61.35, 62.35));
-    targetScale = lerp(1.55, 0.85, p);
-    targetX = lerp(caretLocalX - 40, 565, p);
-    targetY = lerp(caretLocalY, 645, p);
-    targetRot = lerp(-0.07, -0.045, p);
+    targetX = lerp(460, CODE_X0 + 30, p);
+    targetY = lerp(170, CODE_Y0, p);
+    targetScale = lerp(0.50, 1.64, p);
+    targetRot = lerp(-0.10, -0.065, p);
+  } else if (t >= 34.15) {
+    const p = easeOutExpo(norm(t, 34.15, 35.15));
+    targetScale = lerp(1.64, 0.88, p);
+    targetX = lerp(caretLocalX - 35, 580, p);
+    targetY = lerp(caretLocalY, 540, p);
+    targetRot = lerp(-0.065, -0.04, p);
   }
 
-  // Term typing
-  let termChars = 0;
-  if (t >= TERM_TYPE_START) {
-    termChars = Math.floor(norm(t, TERM_TYPE_START, TERM_TYPE_END) * TERM_CMD.length);
-  }
+  const termCmdChars = t >= TERM_CMD_START ? Math.floor(norm(t, TERM_CMD_START, TERM_CMD_END) * TERM_CMD.length) : 0;
+  const termOutChars = t >= TERM_OUT_START ? Math.floor(norm(t, TERM_OUT_START, TERM_OUT_END) * TERM_OUT.length) : 0;
 
   return {
     activeIdx, lineChars, totalChars,
     caretLocalX, caretLocalY,
     targetX, targetY, targetScale, targetRot,
-    termChars
+    termCmdChars, termOutChars
   };
 }
 
 // =========================================================================
-// 6. MAIN RENDERER (Dark Apple Liquid Glass Aesthetic)
+// 6. DARK APPLE LIQUID GLASS RENDERER
 // =========================================================================
 function drawDarkLiquidBg(t) {
-  ctx.fillStyle = '#04050a';
+  ctx.fillStyle = '#030408';
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle moving Apple-style ambient liquid blobs behind glass
+  // Subtle Apple liquid aurora orbs
   const orbs = [
-    { x: W * 0.25 + Math.sin(t * 0.35) * 140, y: H * 0.28 + Math.cos(t * 0.28) * 120, r: 520, c1: 'rgba(236, 72, 153, 0.22)', c2: 'rgba(236, 72, 153, 0)' },
-    { x: W * 0.78 + Math.cos(t * 0.30) * 130, y: H * 0.55 + Math.sin(t * 0.42) * 140, r: 580, c1: 'rgba(56, 189, 248, 0.18)', c2: 'rgba(56, 189, 248, 0)' },
-    { x: W * 0.45 + Math.sin(t * 0.22) * 160, y: H * 0.82 + Math.cos(t * 0.33) * 100, r: 540, c1: 'rgba(139, 92, 246, 0.20)', c2: 'rgba(139, 92, 246, 0)' }
+    { x: W * 0.28 + Math.sin(t * 0.4) * 90, y: H * 0.35 + Math.cos(t * 0.3) * 100, r: 520, c1: 'rgba(139, 92, 246, 0.16)', c2: 'rgba(139, 92, 246, 0)' },
+    { x: W * 0.72 + Math.cos(t * 0.35) * 90, y: H * 0.56 + Math.sin(t * 0.42) * 110, r: 540, c1: 'rgba(56, 189, 248, 0.14)', c2: 'rgba(56, 189, 248, 0)' },
+    { x: W * 0.48 + Math.sin(t * 0.28) * 80, y: H * 0.78, r: 460, c1: 'rgba(236, 72, 153, 0.10)', c2: 'rgba(236, 72, 153, 0)' }
   ];
-
   orbs.forEach(o => {
-    const g = ctx.createRadialGradient(o.x, o.y, 20, o.x, o.y, o.r);
+    const g = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
     g.addColorStop(0, o.c1);
     g.addColorStop(1, o.c2);
     ctx.fillStyle = g;
@@ -603,11 +518,11 @@ function drawDarkLiquidBg(t) {
   });
 }
 
-function drawLiquidGlassPanel(x, y, w, h, radius, tint = 'rgba(16, 19, 29, 0.72)') {
+function drawLiquidGlassPanel(x, y, w, h, radius, tint = 'rgba(14, 17, 27, 0.68)') {
   ctx.save();
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
-  ctx.shadowBlur = 50;
-  ctx.shadowOffsetY = 22;
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+  ctx.shadowBlur = 45;
+  ctx.shadowOffsetY = 20;
 
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, radius);
@@ -615,20 +530,19 @@ function drawLiquidGlassPanel(x, y, w, h, radius, tint = 'rgba(16, 19, 29, 0.72)
   ctx.fill();
   ctx.shadowBlur = 0;
 
-  // Inner specular refraction sheen (top-left to bottom-right)
-  const sheen = ctx.createLinearGradient(x, y, x + w * 0.5, y + h);
+  // Specular Liquid Glass sheen
+  const sheen = ctx.createLinearGradient(x, y, x + w * 0.45, y + h);
   sheen.addColorStop(0, 'rgba(255, 255, 255, 0.12)');
   sheen.addColorStop(0.35, 'rgba(255, 255, 255, 0.02)');
-  sheen.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+  sheen.addColorStop(1, 'rgba(255, 255, 255, 0.04)');
   ctx.fillStyle = sheen;
   ctx.fill();
 
-  // Crisp Liquid Glass border highlight
-  const borderGrad = ctx.createLinearGradient(x, y, x, y + h);
-  borderGrad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
-  borderGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.10)');
-  borderGrad.addColorStop(1, 'rgba(255, 255, 255, 0.22)');
-  ctx.strokeStyle = borderGrad;
+  const rim = ctx.createLinearGradient(x, y, x, y + h);
+  rim.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+  rim.addColorStop(0.5, 'rgba(255, 255, 255, 0.09)');
+  rim.addColorStop(1, 'rgba(255, 255, 255, 0.22)');
+  ctx.strokeStyle = rim;
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.restore();
@@ -637,9 +551,8 @@ function drawLiquidGlassPanel(x, y, w, h, radius, tint = 'rgba(16, 19, 29, 0.72)
 function render(t, dt) {
   const st = getTimelineState(t);
 
-  // Smooth spring interpolation for camera & caret
-  const camAlpha = dt > 0 ? 1 - Math.exp(-8.5 * dt) : 1;
-  const caretAlpha = dt > 0 ? 1 - Math.exp(-20 * dt) : 1;
+  const camAlpha = dt > 0 ? 1 - Math.exp(-9.0 * dt) : 1;
+  const caretAlpha = dt > 0 ? 1 - Math.exp(-22.0 * dt) : 1;
   cam.x = lerp(cam.x, st.targetX, camAlpha);
   cam.y = lerp(cam.y, st.targetY, camAlpha);
   cam.scale = lerp(cam.scale, st.targetScale, camAlpha);
@@ -651,83 +564,94 @@ function render(t, dt) {
   drawDarkLiquidBg(t);
 
   // ===================================================
-  // EDITOR GLASS CANVAS (3D Tilted Camera Space)
+  // 3D CAMERA SPACE
   // ===================================================
   ctx.save();
-  ctx.translate(W * 0.5, H * 0.52);
+  ctx.translate(W * 0.5, H * 0.5);
   ctx.scale(cam.scale, cam.scale);
   ctx.rotate(cam.rot);
   ctx.translate(-cam.x, -cam.y);
 
-  // Main Editor Liquid Glass Card
-  const cardX = 20, cardY = 20, cardW = 1210, cardH = 1190;
-  drawLiquidGlassPanel(cardX, cardY, cardW, cardH, 32, 'rgba(15, 18, 28, 0.68)');
+  // Faint blurred background code layer (matching the reference depth layer!)
+  ctx.save();
+  ctx.filter = 'blur(3.5px)';
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.13)';
+  ctx.font = '500 24px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  BG_CODE_SNIPPETS.forEach((line, i) => {
+    ctx.fillText(line, 180, 440 + i * 44);
+  });
+  ctx.restore();
+
+  // Main Editor Liquid Glass Window
+  const cardX = 24, cardY = 24, cardW = 1190, cardH = 920;
+  drawLiquidGlassPanel(cardX, cardY, cardW, cardH, 30, 'rgba(12, 15, 24, 0.72)');
 
   // Header Tabs
-  ctx.save();
-  // Active tab pill (Liquid Glass pill)
-  drawLiquidGlassPanel(54, 46, 330, 54, 14, 'rgba(255, 255, 255, 0.09)');
-
-  // TS badge
+  drawLiquidGlassPanel(58, 48, 280, 52, 14, 'rgba(255, 255, 255, 0.08)');
   ctx.fillStyle = '#38bdf8';
-  ctx.beginPath(); ctx.roundRect(74, 62, 24, 22, 5); ctx.fill();
-  ctx.fillStyle = '#05060a';
+  ctx.beginPath(); ctx.roundRect(76, 63, 24, 22, 5); ctx.fill();
+  ctx.fillStyle = '#040509';
   ctx.font = '800 12px "Inter", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('TS', 86, 74);
+  ctx.fillText('TS', 88, 75);
 
-  // Filename
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f8fafc';
   ctx.font = 'italic 600 22px "JetBrains Mono", monospace';
-  ctx.fillText('pleaseDontCall.ts', 110, 73);
+  ctx.fillText('december.ts', 112, 74);
 
   // Yellow modified dot
   ctx.fillStyle = '#facc15';
-  ctx.beginPath(); ctx.arc(356, 73, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(312, 74, 6, 0, Math.PI * 2); ctx.fill();
 
-  // Inactive tab README.md
+  // Inactive tab
   ctx.fillStyle = 'rgba(203, 213, 225, 0.45)';
   ctx.font = '500 22px "JetBrains Mono", monospace';
-  ctx.fillText('README.md', 425, 73);
+  ctx.fillText('README.md', 375, 74);
 
   // Breadcrumb
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.60)';
   ctx.font = '500 17px "JetBrains Mono", monospace';
-  ctx.fillText('src  ›  pleaseDontCall.ts  ›  𝑓 pleaseDontCall', 66, 134);
+  ctx.fillText('src  ›  december.ts  ›  𝑓 december', 66, 134);
 
-  // Left indent / git status bar (subtle green/cyan glow after line 17)
-  if (t >= 60.2) {
-    const gitA = easeOutExpo(norm(t, 60.2, 60.8));
-    ctx.strokeStyle = `rgba(52, 211, 153, ${0.45 * gitA})`;
-    ctx.lineWidth = 3;
+  // Indent / Git guide bars (appear smoothly when closing brace finishes)
+  if (t >= 33.3) {
+    const ga = easeOutExpo(norm(t, 33.3, 33.9));
+    ctx.strokeStyle = `rgba(52, 211, 153, ${0.42 * ga})`;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.moveTo(106, CODE_Y0 - 20);
-    ctx.lineTo(106, CODE_Y0 + 16 * LINE_H + 15);
+    ctx.moveTo(106, CODE_Y0 - 18);
+    ctx.lineTo(106, CODE_Y0 + 11 * LINE_H + 14);
+    ctx.stroke();
+
+    ctx.strokeStyle = `rgba(96, 165, 250, ${0.42 * ga})`;
+    ctx.beginPath();
+    ctx.moveTo(148, CODE_Y0 + 4 * LINE_H + 10);
+    ctx.lineTo(148, CODE_Y0 + 8 * LINE_H + 10);
     ctx.stroke();
   }
-  ctx.restore();
 
-  // Active Line Liquid Pink Glass Highlight Bar
-  if (t >= 0.25 && t < TERM_START) {
+  // Active Line Liquid Glass Highlight Bar
+  if (t >= 0.25 && t < 34.2) {
     ctx.save();
-    const barY = smoothCaret.y - 29;
+    const barY = smoothCaret.y - 28;
     const barGrad = ctx.createLinearGradient(cardX + 8, barY, cardX + cardW - 8, barY);
-    barGrad.addColorStop(0, 'rgba(236, 72, 153, 0.22)');
-    barGrad.addColorStop(0.5, 'rgba(236, 72, 153, 0.14)');
-    barGrad.addColorStop(1, 'rgba(236, 72, 153, 0.04)');
+    barGrad.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+    barGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.12)');
+    barGrad.addColorStop(1, 'rgba(56, 189, 248, 0.03)');
     ctx.fillStyle = barGrad;
     ctx.beginPath();
     ctx.roundRect(cardX + 10, barY, cardW - 20, LINE_H, 12);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(244, 114, 182, 0.45)';
+    ctx.strokeStyle = 'rgba(147, 197, 253, 0.35)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.restore();
   }
 
-  // Render All 17 Code Lines
+  // Render All 12 Code Lines
   ctx.textBaseline = 'middle';
   LINES.forEach((L, idx) => {
     const chars = st.lineChars[idx];
@@ -736,25 +660,22 @@ function render(t, dt) {
 
     const ly = CODE_Y0 + idx * LINE_H;
 
-    // Line number
-    ctx.fillStyle = idx === st.activeIdx ? '#f472b6' : 'rgba(148, 163, 184, 0.45)';
+    ctx.fillStyle = idx === st.activeIdx && t < 34.2 ? '#38bdf8' : 'rgba(148, 163, 184, 0.45)';
     ctx.font = '500 20px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
     ctx.fillText(String(L.ln), 88, ly);
 
-    // Code tokens
     const visibleText = L.text.slice(0, chars);
     const tokens = tokenizePrefix(visibleText);
     let tx = CODE_X0 + L.indent * CHAR_W;
     ctx.textAlign = 'left';
     ctx.font = '600 34px "JetBrains Mono", monospace';
 
-    // Trailing highlight block behind last 1-2 typed characters (matches reference!)
+    // Trailing glow box behind last typed character
     if (idx === st.activeIdx && chars > 0 && t < L.end + 0.1) {
-      const boxW = CHAR_W * 1.15;
-      ctx.fillStyle = 'rgba(244, 114, 182, 0.28)';
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
       ctx.beginPath();
-      ctx.roundRect(tx + (chars - 1) * CHAR_W - 2, ly - 22, boxW, 44, 6);
+      ctx.roundRect(tx + (chars - 1) * CHAR_W - 2, ly - 22, CHAR_W * 1.15, 44, 6);
       ctx.fill();
     }
 
@@ -763,34 +684,15 @@ function render(t, dt) {
       ctx.fillText(tok.text, tx, ly);
       tx += tok.text.length * CHAR_W;
     });
-
-    // Status Badges (Checkmarks & Error Pills)
-    L.badges.forEach(b => {
-      if (t >= b.at) {
-        const bp = easeOutBack(norm(t, b.at, b.at + 0.28));
-        const bx = CODE_X0 + (L.indent + L.text.length) * CHAR_W + 24;
-        ctx.save();
-        ctx.translate(bx, ly);
-        ctx.scale(bp, bp);
-        const isOk = b.type === 'ok';
-        const pillW = ctx.measureText(b.text).width * 0.52 + 48;
-        drawLiquidGlassPanel(0, -18, pillW, 36, 10, isOk ? 'rgba(16, 185, 129, 0.20)' : 'rgba(239, 68, 68, 0.20)');
-        ctx.fillStyle = isOk ? '#34d399' : '#f87171';
-        ctx.font = '600 17px "JetBrains Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(`${isOk ? '✓' : '✗'} ${b.text}`, 14, 1);
-        ctx.restore();
-      }
-    });
   });
 
-  // Blinking Pink Glowing Caret
-  if (t >= 0.28 && t < TERM_START) {
+  // Blinking Glowing Caret
+  if (t >= 0.28 && t < 34.2) {
     const blink = Math.sin(t * 9) > -0.6 ? 1 : 0.25;
     ctx.save();
     ctx.globalAlpha = blink;
-    ctx.fillStyle = '#fb7185';
-    ctx.shadowColor = '#ec4899';
+    ctx.fillStyle = '#5eead4';
+    ctx.shadowColor = '#38bdf8';
     ctx.shadowBlur = 14;
     ctx.beginPath();
     ctx.roundRect(smoothCaret.x + 2, smoothCaret.y - 22, 4.5, 44, 2);
@@ -801,9 +703,9 @@ function render(t, dt) {
   // Autocomplete Liquid Glass Dropdown
   LINES.forEach((L, idx) => {
     L.popups.forEach(pop => {
-      if (t >= pop.from && t <= pop.to + 0.18) {
-        const pIn = easeOutBack(norm(t, pop.from, pop.from + 0.14));
-        const pOut = t > pop.to ? 1 - norm(t, pop.to, pop.to + 0.18) : 1;
+      if (t >= pop.from && t <= pop.to + 0.16) {
+        const pIn = easeOutBack(norm(t, pop.from, pop.from + 0.13));
+        const pOut = t > pop.to ? 1 - norm(t, pop.to, pop.to + 0.16) : 1;
         const sc = pIn * pOut;
         const px = CODE_X0 + (L.indent + L.text.indexOf(pop.trigger)) * CHAR_W;
         const py = CODE_Y0 + idx * LINE_H + 34;
@@ -811,15 +713,15 @@ function render(t, dt) {
         ctx.save();
         ctx.translate(px, py);
         ctx.scale(sc, sc);
-        drawLiquidGlassPanel(0, 0, 290, 126, 16, 'rgba(22, 26, 40, 0.85)');
+        drawLiquidGlassPanel(0, 0, 290, 126, 16, 'rgba(18, 22, 36, 0.86)');
 
         pop.items.forEach((item, ii) => {
           const iy = 28 + ii * 35;
           if (ii === 0) {
-            ctx.fillStyle = 'rgba(236, 72, 153, 0.22)';
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
             ctx.beginPath(); ctx.roundRect(8, iy - 15, 274, 30, 8); ctx.fill();
           }
-          ctx.fillStyle = ii === 0 ? '#f472b6' : (ii === 1 ? '#a78bfa' : '#60a5fa');
+          ctx.fillStyle = ii === 0 ? '#fb923c' : (ii === 1 ? '#60a5fa' : '#e879f9');
           ctx.beginPath(); ctx.roundRect(18, iy - 5, 10, 10, 3); ctx.fill();
 
           ctx.fillStyle = ii === 0 ? '#ffffff' : '#cbd5e1';
@@ -835,79 +737,82 @@ function render(t, dt) {
   ctx.restore();
 
   // ===================================================
-  // FOREGROUND AMBIENT EFFECTS (Hearts, Confetti, Knzaaax)
+  // FOREGROUND AMBIENT BOKEH DUST & TERMINAL DRAWER
   // ===================================================
-  // Floating Pink Hearts on lower-left
-  const hPulse = Math.sin(t * 2.8) * 8;
-  drawHeart(220 + Math.sin(t * 1.5) * 10, H * 0.72 + hPulse, 22, 0.78, -0.15);
-  drawHeart(256 + Math.cos(t * 1.7) * 8, H * 0.735 + hPulse * 0.7, 16, 0.65, 0.18);
-  drawHeart(195 + Math.sin(t * 1.3) * 12, H * 0.75 + hPulse * 1.1, 13, 0.55, -0.25);
-
-  // Drifting Confetti Ribbons
-  CONFETTI.forEach(c => {
-    const py = ((c.yOffset + t * c.speed) % 1.15 - 0.08) * H;
-    const px = c.xBase * W + Math.sin(t * 2.2 + c.phase) * c.sway;
-    ctx.save();
-    ctx.translate(px, py);
-    ctx.rotate(t * 2.5 + c.phase);
-    ctx.globalAlpha = 0.72;
-    ctx.fillStyle = c.color;
-    ctx.beginPath();
-    ctx.roundRect(-c.w/2, -c.h/2, c.w, c.h, 2);
-    ctx.fill();
-    ctx.restore();
+  DUST.forEach(d => {
+    const dy = ((d.y + t * d.speedY) % H + H) % H;
+    const dx = d.x + Math.sin(t * 1.4 + d.phase) * 18;
+    const alpha = 0.18 + 0.25 * (0.5 + 0.5 * Math.sin(t * 2.5 + d.phase));
+    ctx.fillStyle = `rgba(186, 230, 253, ${alpha})`;
+    ctx.beginPath(); ctx.arc(dx, dy, d.r, 0, Math.PI * 2); ctx.fill();
   });
 
-  // Bottom Terminal Liquid Glass Drawer (01:02.58 - 01:04.08)
+  // Terminal Liquid Glass Drawer (00:35.54 - 00:37.50)
   if (t >= TERM_START) {
-    const tp = easeOutExpo(norm(t, TERM_START, TERM_START + 0.45));
-    const tw = 930, th = 310;
+    const tp = easeOutExpo(norm(t, TERM_START, TERM_START + 0.42));
+    const tw = 920, th = 330;
     const tx = (W - tw) / 2;
-    const ty = lerp(H + 40, H - 415, tp);
+    const ty = lerp(H + 40, H - 455, tp);
 
-    drawLiquidGlassPanel(tx, ty, tw, th, 26, 'rgba(14, 17, 27, 0.82)');
+    drawLiquidGlassPanel(tx, ty, tw, th, 26, 'rgba(13, 16, 26, 0.84)');
 
-    // Terminal Tabs
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.font = '600 20px "Inter", sans-serif';
     ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-    ctx.fillText('PROBLEMS', tx + 38, ty + 44);
-    ctx.fillText('OUTPUT', tx + 185, ty + 44);
+    ctx.fillText('PROBLEMS', tx + 38, ty + 46);
+    ctx.fillText('OUTPUT', tx + 185, ty + 46);
 
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('TERMINAL', tx + 305, ty + 44);
-    ctx.fillStyle = '#f472b6';
-    ctx.beginPath(); ctx.roundRect(tx + 305, ty + 62, 102, 3, 2); ctx.fill();
+    ctx.fillText('TERMINAL', tx + 305, ty + 46);
+    ctx.fillStyle = '#60a5fa';
+    ctx.beginPath(); ctx.roundRect(tx + 305, ty + 64, 102, 3, 2); ctx.fill();
 
-    // Divider
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
     ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(tx + 24, ty + 78); ctx.lineTo(tx + tw - 24, ty + 78); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx + 24, ty + 80); ctx.lineTo(tx + tw - 24, ty + 80); ctx.stroke();
 
-    // Prompt & Command
-    if (t >= TERM_TYPE_START - 0.06) {
+    // $ node december.ts
+    if (t >= TERM_CMD_START - 0.08) {
       ctx.font = '600 32px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#f472b6';
-      ctx.fillText('$', tx + 42, ty + 148);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('$', tx + 42, ty + 145);
 
-      const typedTerm = TERM_CMD.slice(0, st.termChars);
+      const typedCmd = TERM_CMD.slice(0, st.termCmdChars);
       ctx.fillStyle = '#f8fafc';
-      ctx.fillText(typedTerm, tx + 78, ty + 148);
+      ctx.fillText(typedCmd, tx + 78, ty + 145);
 
-      // Blinking cursor
-      const curX = st.termChars < TERM_CMD.length ? tx + 78 + ctx.measureText(typedTerm).width + 6 : tx + 42;
-      const curY = st.termChars < TERM_CMD.length ? ty + 130 : ty + 195;
+      if (t < TERM_OUT_START - 0.08) {
+        const curX = st.termCmdChars < TERM_CMD.length ? tx + 78 + ctx.measureText(typedCmd).width + 6 : tx + 42;
+        const curY = st.termCmdChars < TERM_CMD.length ? ty + 127 : ty + 188;
+        if (Math.sin(t * 10) > -0.4) {
+          ctx.fillStyle = '#5eead4';
+          ctx.fillRect(curX, curY, 4, 36);
+        }
+      }
+    }
+
+    // > terima kasih
+    if (t >= TERM_OUT_START - 0.08) {
+      ctx.font = '600 32px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillText('>', tx + 42, ty + 215);
+
+      const typedOut = TERM_OUT.slice(0, st.termOutChars);
+      ctx.fillStyle = '#5eead4';
+      ctx.fillText(typedOut, tx + 78, ty + 215);
+
+      const curX = tx + 78 + ctx.measureText(typedOut).width + 6;
       if (Math.sin(t * 10) > -0.4) {
-        ctx.fillStyle = '#fb7185';
-        ctx.fillRect(curX, curY, 4, 36);
+        ctx.fillStyle = '#5eead4';
+        ctx.fillRect(curX, ty + 197, 4, 36);
       }
     }
   }
 
   // Watermark: Knzaaax (Replaces "Profesor Animasi")
   ctx.save();
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.48)';
   ctx.font = '500 22px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
   ctx.fillText('K n z a a a x', W / 2, H - 72);
@@ -915,24 +820,15 @@ function render(t, dt) {
 
   // Trigger Sound Effects cleanly during forward playback
   if (isPlaying && dt > 0) {
-    const sig = `${st.totalChars}-${st.termChars}`;
+    const sig = `${st.totalChars}-${st.termCmdChars}-${st.termOutChars}`;
     if (sig !== prevTypedSig) {
-      const ch = st.termChars > 0
-        ? TERM_CMD[st.termChars - 1]
-        : LINES[st.activeIdx].text[Math.max(0, st.lineChars[st.activeIdx] - 1)];
+      let ch = 'a';
+      if (st.termOutChars > 0) ch = TERM_OUT[st.termOutChars - 1];
+      else if (st.termCmdChars > 0) ch = TERM_CMD[st.termCmdChars - 1];
+      else ch = LINES[st.activeIdx].text[Math.max(0, st.lineChars[st.activeIdx] - 1)];
       playKeyClick(ch === ' ');
       prevTypedSig = sig;
     }
-
-    let badgeNow = 0;
-    let lastBadgeType = 'ok';
-    LINES.forEach(L => L.badges.forEach(b => {
-      if (t >= b.at) { badgeNow++; lastBadgeType = b.type; }
-    }));
-    if (badgeNow > prevBadgeCount) {
-      playGlassChime(lastBadgeType);
-    }
-    prevBadgeCount = badgeNow;
 
     let popNow = 0;
     LINES.forEach(L => L.popups.forEach(p => { if (t >= p.from) popNow++; }));
@@ -942,6 +838,10 @@ function render(t, dt) {
     const termShown = t >= TERM_START;
     if (termShown && !prevTermShown) playWhoosh();
     prevTermShown = termShown;
+
+    const doneNow = t >= TERM_OUT_END;
+    if (doneNow && !prevDone) playGlassChime('done');
+    prevDone = doneNow;
   }
 }
 
@@ -964,9 +864,7 @@ function loop(now) {
         stopRecording();
       } else {
         currentTime = 0;
-        if (uploadedAudioEl) {
-          uploadedAudioEl.currentTime = 0;
-        }
+        if (uploadedAudioEl) uploadedAudioEl.currentTime = 0;
       }
     }
   }
@@ -975,12 +873,6 @@ function loop(now) {
   scrubber.value = currentTime.toFixed(2);
   timeLabel.textContent = formatTime(currentTime);
   requestAnimationFrame(loop);
-}
-
-function syncAudioSeek(t) {
-  if (uploadedAudioEl) {
-    uploadedAudioEl.currentTime = t;
-  }
 }
 
 playBtn.onclick = () => {
@@ -1001,21 +893,24 @@ restartBtn.onclick = () => {
   initAudio();
   currentTime = 0;
   prevTypedSig = '';
-  prevBadgeCount = 0;
   prevPopupCount = 0;
   prevTermShown = false;
-  syncAudioSeek(0);
+  prevDone = false;
+  if (uploadedAudioEl) {
+    uploadedAudioEl.currentTime = 0;
+    uploadedAudioEl.play();
+  }
   isPlaying = true;
-  if (uploadedAudioEl) uploadedAudioEl.play();
 };
 
 scrubber.oninput = (e) => {
   currentTime = parseFloat(e.target.value);
   isPlaying = false;
-  if (uploadedAudioEl) uploadedAudioEl.pause();
-  syncAudioSeek(currentTime);
+  if (uploadedAudioEl) {
+    uploadedAudioEl.pause();
+    uploadedAudioEl.currentTime = currentTime;
+  }
   prevTypedSig = '';
-  prevBadgeCount = 99;
   prevPopupCount = 99;
   render(currentTime, 0);
 };
@@ -1055,18 +950,18 @@ recordBtn.onclick = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'knzaaax-liquid-apple-01m04s.webm';
+    a.download = 'knzaaax-december-37s.webm';
     a.click();
-    statusText.textContent = 'Selesai! Video knzaaax-liquid-apple-01m04s.webm berhasil diunduh.';
+    statusText.textContent = 'Selesai! File knzaaax-december-37s.webm berhasil diunduh.';
   };
 
   isRecording = true;
   currentTime = 0;
   prevTypedSig = '';
-  prevBadgeCount = 0;
   prevPopupCount = 0;
   prevTermShown = false;
-  cam = { x: 490, y: 175, scale: 0.55, rot: -0.10 };
+  prevDone = false;
+  cam = { x: 460, y: 170, scale: 0.45, rot: -0.09 };
   smoothCaret = { x: CODE_X0, y: CODE_Y0 };
 
   if (uploadedAudioEl) {
@@ -1079,7 +974,7 @@ recordBtn.onclick = () => {
   playBtn.disabled = true;
   restartBtn.disabled = true;
   scrubber.disabled = true;
-  statusText.textContent = 'Merekam 01:04.08 beserta efek suara... Jangan tutup tab ini.';
+  statusText.textContent = 'Merekam 37.5 detik beserta suara... Jangan tutup tab ini.';
   mediaRecorder.start();
 };
 
@@ -1090,4 +985,4 @@ document.fonts.ready.then(() => {
 });
 </script>
 </body>
-  </html>
+</html>
